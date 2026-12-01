@@ -1,0 +1,5 @@
+================================================================================
+ERRORS_CODES.TXT — CRITICAL CODE DEFECTS & SECURITY ISSUES LOG
+================================================================================
+Format: [Bug ID] | [Severity: Critical/High/Medium] | [File Path & Symbol/Lines] | [Symptom & Root Cause] | [Impact] | [Recommended Fix]
+================================================================================

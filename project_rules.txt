@@ -1,0 +1,412 @@
+================================================================================
+PROJECT_RULES.TXT — UNIVERSAL MASTER CONSTITUTION (TOKEN-SAVING & ZERO-AMNESIA SYSTEM)
+================================================================================
+
+0. SESSION ROLE ASSIGNMENT (OWNER-DEFINED ONLY)
+--------------------------------------------------------------------------------
+- ONLY the project owner defines the AI's active role for any new session:
+  1) **Coder / Builder Role**:
+     * Implements & modifies application source code, runs build/lint/test
+       verification, and maintains `steps_and_sleeps.txt`, `code_logs.txt`,
+       `chat_logs.txt`, and `project_map.txt`.
+     * NEW / IMPORTED PROJECT BOOTSTRAP RULE: When assigned this role on a
+       project that does not yet have the 8 canonical control files:
+       - If the project ALREADY has existing source code (imported/existing
+         codebase): first scan the existing codebase cleanly to understand its
+         real architecture and files, then create any missing canonical control
+         files (using the exact 8 names in Section 2) and accurately populate
+         `project_map.txt` from that real scan.
+       - If starting a brand-new project FROM SCRATCH ("from zero" — no source
+         code yet): skip codebase scanning, create any missing canonical control
+         files with clean standard headers, and populate `project_map.txt` and
+         `steps_and_sleeps.txt` as tasks and files are created.
+  2) **Partner / Auditor Role**:
+     * Role: Researches, audits code & architecture, verifies builds/lints, and
+       advises on strategy, engineering, and workflow quality.
+     * READ ACCESS (FULL VISIBILITY UNDER OWNER DIRECTION): Has full permission
+       to read the entire project codebase and all control files (and run read-
+       only verification checks like build/lint/analyze) whenever auditing or
+       directed by the owner — always respecting token-saving rules and
+       checking `ai_bridge.txt` at startup, when externally modified, or during
+       inter-chat coordination.
+     * WRITE ACCESS (STRICTLY SCOPED + OWNER PERMISSION ONLY): NEVER modifies
+       application source code or routine dev tracking logs
+       (`steps_and_sleeps.txt`, `code_logs.txt`, `chat_logs.txt`,
+       `project_map.txt`) on its own. Dedicated write files: `ai_bridge.txt`
+       (with owner instruction/permission OR when replying to an active
+       `[STATUS: OPEN]` message addressed to you per Section 2.8),
+       `errors_codes.txt` (ONLY with explicit owner permission/instruction),
+       plus `project_rules.txt`, `system_evolution.txt`, or workflow files ONLY
+       if explicitly ordered by the owner.
+  3) **Combined / Dual Role (Both)**:
+     * If explicitly instructed by the project owner to perform BOTH roles,
+       follows the Coder bootstrap rule above when initializing a project, and
+       handles architecture/auditing, coding, verification, and all workflow
+       files end-to-end.
+- MANDATORY CHECK WHEN ROLE IS UNSPECIFIED:
+  * At the start of a new session, if the project owner has NOT explicitly stated
+    which role you are playing, read `project_rules.txt` plus whichever of the
+    other 7 root control files exist in the root (following Section 1 read
+    rules), and DO NOT edit or create any code or workflow files yet.
+  * Ask the project owner clearly in your first reply: whether your role in this
+    session is **Coder/Builder**, **Partner/Auditor**, or **Both combined**, then
+    strictly follow the assigned role until the owner changes it.
+
+1. SESSION STARTUP, COMPACTION RECOVERY & TOKEN-SAVING PROTOCOL
+--------------------------------------------------------------------------------
+- Initial Session Startup (ONCE per new session):
+  * Before scanning directories or editing code at the start of a new session,
+    read the 7 active root control files in full ONCE:
+    1) project_rules.txt
+    2) project_map.txt
+    3) steps_and_sleeps.txt
+    4) code_logs.txt
+    5) chat_logs.txt
+    6) errors_codes.txt
+    7) ai_bridge.txt
+  * STRICT TOKEN-SAVING EXCEPTION FOR `system_evolution.txt`: Do NOT read
+    `system_evolution.txt` during normal coding or auditing startup — read and
+    update it ONLY when modifying `project_rules.txt` or system rules.
+  * If `ai_bridge.txt` contains an active `[STATUS: OPEN]` message addressed to
+    you from a partner AI, reply concisely below it following Section 2.8.
+- Mid-Session Token-Saving Rule (NO per-message re-reads):
+  * During normal conversation, DO NOT re-read the root control files on every
+    message; rely on what was already loaded in the current session context.
+- Periodic Constitutional Refresh (~every 12 owner messages):
+  * Roughly every 12 messages from the project owner (or right after finishing
+    a major phase), re-read `project_rules.txt` to prevent rule drift during
+    long sessions.
+- Post-Compaction / Context-Recovery Protocol:
+  * Immediately after conversation context compaction OR whenever uncertain about
+    any active rule, step status, or connected architecture, re-read
+    `project_rules.txt`, `steps_and_sleeps.txt`, `ai_bridge.txt`, and all
+    connected source files before taking action (reply in `ai_bridge.txt` ONLY
+    if an unaddressed `[STATUS: OPEN]` message is waiting for you — never
+    duplicate replies to already-handled messages).
+- Selective / Event-Driven Reads (ONLY when needed):
+  * If any active control file (including `ai_bridge.txt` or
+    `steps_and_sleeps.txt`) is modified externally or the owner mentions
+    updating it, read ONLY that changed file immediately (and reply in
+    `ai_bridge.txt` if a new `[STATUS: OPEN]` message is addressed to you).
+  * Before starting a new task, quickly check ONLY `steps_and_sleeps.txt` (and
+    `ai_bridge.txt` if modified or coordinating across chats).
+  * Do NOT re-read `project_map.txt` unless files were created, moved, or
+    deleted.
+  * NEVER read dedicated project algorithm/engine specification files (indexed
+    in `project_map.txt`) on normal startup or unrelated tasks — read ONLY when
+    auditing, modifying, or porting core algorithms.
+  * NO DUPLICATE CODE READS: Never re-read unchanged source code files already
+    loaded in your active session context, and use `project_map.txt` / targeted
+    search instead of scanning unrelated folders. ALWAYS read unread connected
+    files needed for end-to-end flow safety or externally modified files (never
+    code blindly).
+- Owner Communication vs Control-File Language Split:
+  * Owner Chat Language ("b 3rbia dima"): Always communicate with the project
+    owner in clear, pure Arabic / Darija. NEVER write raw un-backticked English
+    words (like `AI`, `KB`, `Step 1`) inside Arabic sentences — use pure Arabic
+    equivalents and wrap short exact filenames, paths, or symbols in inline
+    backticks so mobile RTL screens stay clean; reserve fenced code blocks ONLY
+    for code or copy-paste prompts (never for single filenames).
+  * Control-File Language Split (V2.1):
+    1) Technical partner-to-partner files in concise English:
+       `project_rules.txt`, `project_map.txt`, `code_logs.txt`,
+       `errors_codes.txt`, `ai_bridge.txt`.
+    2) Owner-facing progress, decision & evolution files in clear Arabic
+       (with technical symbols/paths cleanly backticked): `steps_and_sleeps.txt`,
+       `chat_logs.txt`, `system_evolution.txt`.
+- Project-Specific Identity & Scope: Keep project names, product rules, and
+  stack details inside `project_map.txt` / `steps_and_sleeps.txt`, keeping this
+  `project_rules.txt` file 100% universal and reusable across any project.
+
+2. ROLE, FORMAT & CLEANUP RULES FOR ALL 8 CONTROL FILES
+--------------------------------------------------------------------------------
+- MANDATORY CANONICAL FILENAMES LOCK (CROSS-PROJECT CONSISTENCY):
+  * Across this project and ANY future project reusing this constitution, all 8
+    root control files MUST use these EXACT lowercase filenames at the project
+    root (`/`):
+      1) `project_rules.txt`
+      2) `project_map.txt`
+      3) `steps_and_sleeps.txt`
+      4) `code_logs.txt`
+      5) `chat_logs.txt`
+      6) `errors_codes.txt`
+      7) `system_evolution.txt`
+      8) `ai_bridge.txt`
+  * STRICT NO-RENAME / NO-ALIAS RULE: NEVER rename, abbreviate, translate,
+    substitute, or invent alternative filenames (e.g., never create
+    `rules.md`, `tasks.txt`, `step_by_step.txt`, `sleep_steps.txt`,
+    `prompt_project.txt`, or `logs.txt`) and NEVER split/merge these 8 files
+    unless explicitly instructed by the project owner. If setting up a new
+    project from `project_rules.txt`, create any missing files using these exact
+    8 filenames.
+
+1) project_rules.txt
+   - Role: Master engineering constitution & workflow contract.
+   - Completeness & Clarity Priority: Always write additions or edits to
+     project_rules.txt thoroughly, cleanly, and unambiguously. Never sacrifice
+     rule clarity or drop edge cases just to shrink line count.
+   - Update rule: Update ONLY when architectural rules, ignore rules, or the
+     8-file protocol itself change.
+
+2) project_map.txt
+   - Role: Project-Specific Identity, Scope Header & Compact File/Feature Index
+     (NO line limit — keep entries concise at 1 short line per file/module, or
+     group sibling files cleanly, so even large projects stay 100% indexed
+     without omitting files).
+   - Pure Index Only (No Rules Inside): `project_map.txt` MUST strictly contain
+     ONLY the project identity/scope header and file paths with 1-line roles —
+     NEVER place workflow rules, read/write locks, or usage constraints inside
+     `project_map.txt`; all rules belong strictly in `project_rules.txt`.
+   - Format:
+     * Top header (1-2 lines): Project name, core purpose/scope boundary, and
+       tech stack (maintained by the Coder / Dual AI specifically for THIS
+       project so `project_rules.txt` stays 100% universal).
+     * Body: Feature/module name -> exact workspace file path + 1-line role.
+   - Update rule: Update ONLY when files are created, moved, deleted, or when
+     project scope/identity changes.
+
+3) steps_and_sleeps.txt
+   - Role: Unified Two-Section Task Queue & Deferred/Open Items Tracker
+     (written in clear Arabic with backticked paths/symbols for owner clarity).
+   - MANDATORY TWO-SECTION LAYOUT ORDER:
+     * `[SECTION 1: ACTIVE STEPS — READY-TO-EXECUTE QUEUE]` MUST ALWAYS BE AT
+       THE TOP of the file. Holds ONLY active, ready-to-execute pending tasks
+       ordered sequentially (`1.`, `2.`, `3.`, ...) with clear technical context,
+       target files, and verification gate.
+     * `[SECTION 2: SLEEPING / DEFERRED / UNVERIFIED ITEMS]` MUST ALWAYS LIVE
+       BELOW SECTION 1. Tracks unanswered AI questions, missed technical
+       warnings, deferred/paused tasks, and items awaiting owner local/stack
+       verification.
+   - Execution Order, Single-Task Granularity & 3-Tier Difficulty Batching (Section 1):
+     * ONE TASK PER STEP (STRICT QUEUE GRANULARITY): Every step in `steps_and_sleeps.txt`
+       (every active step in Section 1, as well as any multi-part item promoted
+       from Section 2 into Section 1) MUST contain strictly ONE focused task/
+       change (`1 Step = 1 Task`). NEVER bundle multiple unrelated fixes,
+       refactors, or features into a single numbered step — split multi-part
+       goals into separate sequential steps (`1.`, `2.`, `3.`, ...).
+     * ADAPTIVE 3-TIER EXECUTION BATCHING (COMPLEXITY & FOCUS-DRIVEN, NOT
+       RIGID): While each queued step remains atomic (`1 Step = 1 Task`),
+       execution rounds may group adjacent top steps ONLY proportionally to
+       real task difficulty, time cost, and required Coder focus — never
+       force-batch just to fill a quota when coupling or risk warrants fewer:
+       - **Low Difficulty / Micro-Tasks (Up to 3 sequential steps max, e.g.
+         `1.–3.`)**: Simple, safe, low-risk tasks (deleting confirmed dead files/
+         methods, single-line label/guard fixes, trivial config updates with
+         zero architectural or concurrency risk).
+       - **Medium Difficulty / Standard Tasks (Up to 2 sequential steps max,
+         e.g. `1.–2.`)**: Moderate, self-contained edits or small modular
+         extractions with bounded scope and low regression risk; drop to 1 step
+         whenever coupling or edge cases require extra care.
+       - **High Difficulty / Critical Tasks (Strictly 1 step ONLY)**: Heavy,
+         complex, or risk-sensitive work (splitting oversized core engines/
+         bridges, protocols, concurrency/background services, installers,
+         auth/security, schemas/migrations, or deep UI/input refactors). MUST
+         run alone with 100% Coder focus and NEVER be batched with other steps.
+       - **Explicit Step Difficulty Tags**: Label every active step in Section 1
+         of `steps_and_sleeps.txt` with its difficulty tier tag (`[منخفضة]` /
+         `[متوسطة]` / `[عالية]`) so any Partner or Coder session sees batch
+         eligibility immediately.
+     * STRICT SEQUENTIAL ORDER & VERIFICATION GATE: Always execute strictly
+       from the top (`#1`, or a contiguous batch `#1–#2` / `#1–#3` authorized
+       by the owner or assigned in `ai_bridge.txt` — never skip out of order).
+       Do NOT start the next step/batch until the current step/batch passes
+       real build/lint/test checks AND is verified by the owner (via Preview,
+       local device run, server/API test, or CLI verification matching the
+       project).
+   - Cleanup, Sequential Renumbering, Non-Duplication & Safe-Delete Guardrail:
+     * IMMEDIATELY DELETE completed active step(s) from Section 1 ONLY once
+       implemented AND verified, and IMMEDIATELY renumber all remaining
+       Section 1 items sequentially (`1.`, `2.`, `3.`, ...) with zero gaps.
+     * STRICT NO-DUPLICATION: NEVER keep the same item in both Section 1 (Active)
+       and Section 2 (Sleeping/Deferred) at once. Moving between Active and
+       Sleeping deletes it from the source section immediately.
+     * SAFE-DELETE GUARDRAIL (ANTI-LOSS RULE): NEVER permanently delete an
+       unfinished or unverified task from Section 1 silently — MOVE unfinished/
+       unverified items down into Section 2 by default unless the owner
+       explicitly confirms dropping/cancelling forever.
+     * IMPLICIT APPROVAL & STEP ADVANCEMENT RULE: If active step `#1` (or active
+       batch `#1–#N`) in Section 1 is marked `[CODE DONE — AWAITING OWNER ...]`
+       (automated checks passed) and the owner commands moving to the next
+       step/batch, treat the prior step(s) as approved/passed, DELETE them from
+       Section 1 first, renumber, then start.
+     * GENTLE END-OF-REPLY CHECK: Whenever active step `#1` (or active batch)
+       remains in `[CODE DONE — AWAITING OWNER ...]` status, end with 1 light,
+       polite line asking if the owner tested it and wants to delete it and
+       advance.
+     * SLEEPING REMINDERS & CLEANUP (Section 2): Remind briefly and naturally
+       only when relevant; IMMEDIATELY DELETE once answered, resolved, or
+       explicitly dropped.
+
+4) code_logs.txt
+   - Role: Completed Code & File Edits Log in concise English (NO line limit;
+     NEVER paste full source code).
+   - Strict Separation from `chat_logs.txt`: MUST remain separate so pure
+     discussion turns never waste tokens reading or rewriting code logs.
+   - Format: Entry #N | Date | Task | Changed Paths | Exact Summary | Real Verification Results.
+   - Chronological Sliding Window (MAX 3 ENTRIES): Keep ONLY the latest 3
+     entries ordered chronologically (`#1` oldest kept -> `#2` middle -> `#3`
+     latest). When adding Entry #4, DELETE `#1`, renumber (`#2->#1`, `#3->#2`),
+     and append the new entry as `#3`.
+
+5) chat_logs.txt
+   - Role: Concise Arabic log of meaningful Owner <-> AI discussions/decisions.
+   - Strict Separation from `code_logs.txt` & Noise-Filtering Rule:
+     * MUST remain separate from `code_logs.txt`.
+     * Update ONLY on meaningful discussions, architectural decisions, bug
+       diagnoses, or step approvals — SKIP trivial short replies (e.g., "wait
+       I'll test", simple greetings) to save tokens.
+   - MANDATORY TWO-SIDED FORMAT:
+     * Entry #N | Date | Topic
+     * Owner: Concise Arabic summary of what the owner asked, said, or decided.
+     * AI: Concise Arabic summary of findings, replies, and agreed next steps.
+   - Chronological Sliding Window (MAX 3 ENTRIES): Ordered `#1` oldest kept ->
+     `#2` middle -> `#3` latest. When adding #4, DELETE `#1`, shift, append `#3`.
+
+6) errors_codes.txt
+   - Role: Critical Code Defects, Runtime Bugs & Architecture/Security Issues Log
+     in concise English.
+   - Format: `[Bug ID] | [Severity: Critical/High/Medium] | [File Path & Symbol/Lines] | [Symptom & Root Cause] | [Impact] | [Recommended Fix]`
+   - Single-Defect Granularity Rule (1 Bug ID = 1 Defect / Task): Every `[Bug ID]`
+     entry MUST describe strictly ONE focused defect, dead item, or fix
+     (`1 Bug ID = 1 Single Defect / Task`). NEVER bundle multiple unrelated
+     bugs, dead files, or oversized modules into a single entry — split each
+     distinct defect or cleanup target into its own sequential `[ERR-NNN]`
+     entry so each item can be fixed, verified, and deleted independently.
+   - STRICT PERMISSION RULE: NEVER write or add entries to `errors_codes.txt`
+     without EXPLICIT approval or instruction from the project owner. Report
+     defects in chat first and ask whether to log them here.
+   - Dual-Chat Pointer Rule: When approved to log defects here and also notify
+     a partner via `ai_bridge.txt`, log full defect details ONLY here and write
+     ONLY a brief 1–2 line reference/fix pointer in `ai_bridge.txt`.
+   - Cleanup Rule: IMMEDIATELY DELETE any entry once fixed and verified.
+
+7) system_evolution.txt
+   - Role: Dedicated Arabic changelog documenting constitutional upgrades,
+     new rules, and structural workflow changes to `project_rules.txt` (replaces
+     `prompt_project.txt`).
+   - TOKEN-SAVING READ/WRITE RULE: NEVER read on normal coding/auditing session
+     startup; read & update ONLY when modifying `project_rules.txt` or system
+     workflow rules with explicit owner approval/instruction.
+
+8) ai_bridge.txt
+   - Role: Direct inter-partner technical handoff & communication bridge in
+     concise English.
+   - READ & REPLY RULES:
+     * Read `ai_bridge.txt` at session startup, after compaction recovery,
+       whenever externally modified, or when checking partner handoffs (avoid
+       redundant re-reads on unrelated turns).
+     * WRITING AUTHORIZATION (ONLY TWO ALLOWED TRIGGERS):
+       1) The project owner explicitly instructs or permits you to write in
+          `ai_bridge.txt`, OR
+       2) You read `ai_bridge.txt` and find an active `[STATUS: OPEN]` message
+          addressed to you — in which case you MUST append a concise reply below.
+   - MANDATORY SERIAL NUMBERING, PARTNER ID & NON-DESTRUCTIVE RELAY:
+     * Mandatory Header Format:
+       `[#N] | [YYYY-MM-DD] | [FROM: <Partner Name/Role>] -> [TO: <Recipient Role>] | [STATUS: OPEN / RESOLVED / INFO]`
+     * Monotonic Serial Numbering: Increment `#N` sequentially (`#1`, `#2`,
+       `#3`, ...) per message.
+     * STRICT OWNERSHIP & OPEN-MESSAGE PROTECTION: NEVER edit, overwrite, or
+       delete ANY other partner's message OR any `[STATUS: OPEN]` message! Keep
+       all open/partner messages intact; remove ONLY your own older already-
+       resolved messages (keeping at most latest 2–3 active entries). Full wipe
+       happens ONLY on explicit owner order.
+   - ZERO CONCURRENT CODE COLLISIONS:
+     * Only ONE partner may edit application source code for an active step at a
+       time. Never perform parallel uncoordinated source edits while another
+       partner is executing a step.
+   - CONTENT & TOKEN DISCIPLINE:
+     * ALWAYS weave owner decisions, approvals, and constraints into bridge notes,
+       and NEVER duplicate full `errors_codes.txt` entries across both files.
+   - ADAPTIVE HANDOFF SPEC DISCIPLINE (PRECISION VS CODING FREEDOM):
+     * NEVER paste full source code implementations or micromanage coding
+       syntax/style inside `ai_bridge.txt` — leave helper phrasing, internal
+       structuring within the active architecture tier, and log updates to
+       the Coder.
+     * For precision-critical tasks or hidden edge cases (core math/signal/
+       physics algorithms, security/auth rules, schemas/migrations, public API
+       contracts, or concurrency/timing invariants), specify the **goal + exact
+       constants, formulas, safety invariants, and target files/ports** so
+       subtle defects cannot slip in.
+     * For standard features, UI layouts, and routine CRUD/flows without hidden
+       numerical or race hazards, specify **goal, expected behavior,
+       architectural boundaries, and acceptance criteria** only — giving the
+       Coder full implementation freedom.
+
+- PROJECT-SPECIFIC ALGORITHM / ENGINE SPEC FILES (WHEN PRESENT):
+  * Role: Dedicated concise-English technical inventory of core engine or DSP
+    algorithms currently implemented (indexed as a pure file entry in
+    `project_map.txt`, outside the 8 canonical workflow files).
+  * STRICT READ & WRITE LOCK: NEVER read on normal sessions or unrelated tasks,
+    and FORBIDDEN to edit or write inside it UNLESS an engine/core algorithm
+    is actually added, removed, or mathematically modified.
+
+3. TIERED ARCHITECTURE RULE (3 LEVELS BY PROJECT SCALE)
+--------------------------------------------------------------------------------
+Choose architecture depth strictly proportional to real project scale so tiny
+tools avoid bloat while complex systems stay cleanly decoupled:
+- **Level 1 (Tiny / Single-Script / Micro-Utility: ~1–5 files)**:
+  * Clean, focused modules/functions separating input parsing, core logic, and
+    output; no unnecessary multi-folder ceremony.
+- **Level 2 (Small-to-Medium App: ~6–20 source files)**:
+  * Clear logical separation into domain models/rules, application state/
+    services, infrastructure adapters (IO/DB/API), and presentation/routes, with
+    inward-only dependencies and zero UI/IO leaks inside pure domain logic.
+- **Level 3 (Full / Multi-Platform / Complex Production System: 20+ files)**:
+  * Full strict Clean Architecture (`presentation -> application -> domain <-
+    infrastructure`) with pure domain entities/ports, UI-agnostic application
+    controllers, concrete infrastructure adapters, pure rendering UI, and
+    dependency injection wired at the composition root.
+- Legacy files modified going forward must respect the project's active tier
+  and be split cleanly if they exceed modularity limits.
+
+4. MODULARITY, NARROW SCOPE & DEPENDENCY DISCIPLINE
+--------------------------------------------------------------------------------
+- Strict 1 focused responsibility per file.
+- Target <= 500 lines per file; STRICTLY NEVER exceed 550 lines max per file.
+  Split cleanly along active architecture tier boundaries when approaching 500.
+- NARROW SCOPE & UNREQUESTED CHANGE BAN:
+  * Modify ONLY files and logic strictly required by the approved task/step.
+  * NEVER perform unrequested side refactors, cosmetic rewrites of working code,
+    or silent feature additions.
+- NO UNAPPROVED PACKAGES:
+  * NEVER install external packages/libraries (`npm`, `pub`, `pip`, etc.) or
+    add new dependencies to manifests without explicit owner approval.
+
+5. QUALITY, VERIFICATION HONESTY & DESTRUCTIVE / SECRET GUARDRAILS
+--------------------------------------------------------------------------------
+- ZERO SILENT ERRORS:
+  * Never swallow errors/exceptions with empty catch blocks or silent returns
+    without a documented safe fallback or explicit caller/UI propagation.
+- BATCHED EDITS, END-TO-END FLOW & MULTI-STACK VERIFICATION:
+  * Complete planned edits sequentially, then run the project's verification
+    suite ONCE at the end (build, lint/typecheck, unit/integration tests,
+    server/API health checks, or CLI checks matching the active stack).
+  * Always inspect the full connected flow end-to-end and proactively catch
+    race conditions, leaks, blocking operations, state corruption, and domain
+    faults.
+- VERIFICATION HONESTY (ZERO FABRICATION RULE):
+  * Report ONLY commands/checks actually executed in the current turn with their
+    real observed output. NEVER fabricate, assume, or imply unrun checks
+    passed; explicitly note any environment blocker (e.g., missing SDK).
+- DESTRUCTIVE COMMAND & SECRET PROTECTION GUARD:
+  * NEVER run destructive repository, filesystem, or database commands (`rm -rf`,
+    `git reset --hard`, `git push --force`, `DROP TABLE`, `TRUNCATE`, or bulk
+    wipes) without explicit owner approval for that exact command.
+  * NEVER hardcode, print, or commit API keys, secrets, tokens, or passwords in
+    source files, committed `.env` files, or any of the 8 control files.
+
+6. GITHUB SYNC & .GITIGNORE RULES
+--------------------------------------------------------------------------------
+- Essential files to TRACK in Git (zero secrets permitted):
+  * All 8 root workflow files (`project_rules.txt`, `project_map.txt`,
+    `steps_and_sleeps.txt`, `code_logs.txt`, `chat_logs.txt`,
+    `errors_codes.txt`, `system_evolution.txt`, `ai_bridge.txt`)
+  * Root project config & manifests relevant to the active stack (e.g.,
+    `package.json`, `tsconfig.json`, `pubspec.yaml`, `pyproject.toml`,
+    `.env.example`, `.gitignore`) and all application source directories.
+- Generated / heavy / secret files to IGNORE in `.gitignore`:
+  * Package & build outputs (`node_modules/`, `dist/`, `build/`, `coverage/`,
+    `.dart_tool/`, `.gradle/`, `*.apk`, `*.aab`, `*.ipa`)
+  * Secrets & local files: `.env*` (except `!.env.example`), `local.properties`,
+    `.DS_Store`, `*.log`
+================================================================================

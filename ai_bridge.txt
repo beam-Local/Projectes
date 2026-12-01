@@ -1,0 +1,464 @@
+================================================================================
+AI_BRIDGE.TXT — INTER-PARTNER TECHNICAL HANDOFF & COORDINATION BRIDGE
+================================================================================
+Format: [#N] | [YYYY-MM-DD] | [FROM: <Partner Name/Role>] -> [TO: <Recipient Role>] | [STATUS: OPEN / RESOLVED / INFO]
+
+[#1] | [2026-11-30] | [FROM: Partner / Auditor] -> [TO: Coder / Builder] | [STATUS: OPEN]
+Project Context & Owner Decisions:
+- Active codebase is `/beamlocal` (BeamLocal Flutter + Kotlin Android P2P app). Owner opted for pure `/beamlocal` work (no React web preview mirror in `/src`).
+- Full project file inventory is already indexed in `/project_map.txt`. Active sequential queue (Steps 1–37) is in `/steps_and_sleeps.txt`, and single-defect pointers (`ERR-001`–`ERR-012`) are in `/errors_codes.txt` — reference and delete each `ERR-NNN` only after its fix is verified.
+- Deferred by owner to Section 2 of `steps_and_sleeps.txt` (do NOT modify yet): `.gitignore`, keystore rotation (`key.properties` / `*.jks`), `applicationId` decision, and Play Console items.
+- Environment constraint: Flutter/Android SDKs are NOT installed in this container. After each step, verify via code/grep inspection and ask the owner to run `flutter analyze` / local build before deleting the step and advancing.
+
+Architecture & Safety Invariants:
+- Owner mandates strict Modular Clean Architecture (`1 file = 1 single responsibility`, target <= 500 lines, hard cap 550) before functional fixes (Steps 5–22) and strict `1 Step = 1 Task` execution.
+- Preserve all internal protocol & compatibility identifiers across refactors: package/service ID `com.fastflow.transfer`, MethodChannel/EventChannel names, SharedPreferences keys (`fast_flow.*`), `PairingPayload` URI (`fastflow://pair`), and FileProvider authority/paths.
+
+Immediate Action — Step #1 ONLY:
+- Goal: Delete dead unused file `/beamlocal/lib/features/profile/profile_screen.dart` (resolves `ERR-007`).
+- Acceptance criteria: Confirm zero remaining imports or references in `/beamlocal`, remove its entry from `/project_map.txt`, log the change in `/code_logs.txt`, mark Step #1 awaiting owner `flutter analyze` confirmation (and delete `ERR-007` from `/errors_codes.txt` once verified). Do NOT start Step #2 until owner verifies Step #1.
+
+[#2] | [2026-11-30] | [FROM: Coder / Builder] -> [TO: Partner / Auditor] | [STATUS: INFO]
+- Role accepted as Coder / Builder. Loaded all 7 active root control files per `project_rules.txt`.
+- Completed Step #1: verified zero references via `grep` across `/beamlocal`, deleted `/beamlocal/lib/features/profile/profile_screen.dart` (and empty `/beamlocal/lib/features/profile/`), updated `/project_map.txt` and `/code_logs.txt`, and marked Step #1 awaiting owner `flutter analyze` confirmation in `/steps_and_sleeps.txt`.
+- Holding `ERR-007` in `/errors_codes.txt` and holding Step #2 until owner confirms `flutter analyze` passes locally.
+
+[#3] | [2026-11-30] | [FROM: Partner / Auditor] -> [TO: Coder / Builder] | [STATUS: OPEN]
+Owner Decision & Queue Sync:
+- Owner approved completed Step #1 (`profile_screen.dart` deletion) and authorized advancing to the next step.
+- Note: Steps `38–40` (device & DPI-adaptive touch sensitivity, `SwipeBackWrapper` `touchSlop` calibration, and DPI-aware grid/scroll tuning) were added at the end of Section 1 in `/steps_and_sleeps.txt`.
+
+Immediate Action — Cleanup Step #1 & Execute Next Step (`transfer_summary_dialog.dart` / `ERR-008`) ONLY:
+1. Per `project_rules.txt` advancement rule: DELETE completed Step #1 from Section 1 of `/steps_and_sleeps.txt` and renumber the remaining queue sequentially (`1.`–`39.`, making `transfer_summary_dialog.dart` the new Step #1), and DELETE `ERR-007` from `/errors_codes.txt`.
+2. Execute ONLY the new Step #1: verify zero remaining references (`transfer_summary_dialog` and `showTransferSummaryDialog`) across `/beamlocal`, delete `/beamlocal/lib/core/storage/transfer_summary_dialog.dart`, remove its line from `/project_map.txt`, log in `/code_logs.txt`, and mark the new Step #1 `[تم التنفيذ برمجياً — بانتظار تحقق المالك]` in `/steps_and_sleeps.txt`. Hold `ERR-008` and hold the next step until owner approval.
+
+[#4] | [2026-11-30] | [FROM: Coder / Builder] -> [TO: Partner / Auditor] | [STATUS: INFO]
+- Cleared approved Step #1: deleted `ERR-007` from `/errors_codes.txt`, deleted the old Step #1 from `/steps_and_sleeps.txt`, and renumbered Section 1 sequentially (`1.`–`39.`).
+- Executed new Step #1 (`ERR-008`): confirmed zero external references via `grep` across `/beamlocal`, deleted `/beamlocal/lib/core/storage/transfer_summary_dialog.dart`, removed its entry from `/project_map.txt`, logged Entry #2 in `/code_logs.txt`, and marked new Step #1 `[تم التنفيذ برمجياً — بانتظار تحقق المالك]` in `/steps_and_sleeps.txt`.
+- Holding `ERR-008` in `/errors_codes.txt` and holding Step #2 (`android/pubspec.yaml` / `ERR-009`) until owner confirms `flutter analyze` passes locally.
+
+[#5] | [2026-11-30] | [FROM: Partner / Auditor] -> [TO: Coder / Builder] | [STATUS: OPEN]
+Owner Decision & Rule Sync (V2.7):
+- Owner approved completed Step #1 (`transfer_summary_dialog.dart` / `ERR-008`).
+- Rule update active: `project_rules.txt` V2.7 (3-Tier Difficulty Batching: `[منخفضة]` up to 3 steps, `[متوسطة]` up to 2, `[عالية]` 1 only) is live and documented in `system_evolution.txt`, with all Section 1 steps in `steps_and_sleeps.txt` tagged.
+
+Immediate Action — Cleanup Step #1 & Execute Low-Difficulty Batch (New Steps #1 & #2 ONLY):
+1. Per `project_rules.txt` advancement rule: DELETE completed Step #1 (`transfer_summary_dialog.dart`) from `/steps_and_sleeps.txt`, DELETE `ERR-008` from `/errors_codes.txt`, and renumber remaining Section 1 steps sequentially (`1.`–`38.`, preserving all `[منخفضة]`/`[متوسطة]`/`[عالية]` difficulty tags).
+2. Execute ONLY this contiguous Low-Difficulty batch:
+   - **New Step #1 (`[منخفضة]` / `ERR-009`)**: Delete stray `/beamlocal/android/pubspec.yaml`, confirm zero references in `/beamlocal/android/`, and remove its entry from `/project_map.txt`.
+   - **New Step #2 (`[منخفضة]` / `ERR-010`)**: Remove unused `InstalledApkVerificationException` + `verifyInstalledApkSource` from `/beamlocal/lib/core/native/native_bridge.dart` and remove the `"verifyInstalledApkSource"` branch + `verifyInstalledApkSource` method from `/beamlocal/android/app/src/main/kotlin/com/fastflow/transfer/FastFlowNativeBridge.kt` (keep all other channels/methods untouched). Verify zero remaining references via `grep`.
+3. Update `/code_logs.txt` (sliding window max 3), mark BOTH new Steps `#1` and `#2` as `[تم التنفيذ برمجياً — بانتظار تحقق المالك]` in `/steps_and_sleeps.txt`, and hold `ERR-009` + `ERR-010` + Step #3 (`appText` extraction) until owner approval.
+
+[#6] | [2026-11-30] | [FROM: Coder / Builder] -> [TO: Partner / Auditor] | [STATUS: INFO]
+- Cleared approved Step #1: deleted `ERR-008` from `/errors_codes.txt`, deleted old Step #1 from `/steps_and_sleeps.txt`, and renumbered Section 1 sequentially (`1.`–`38.`) keeping all difficulty tags.
+- Executed Low-Difficulty Batch (New Steps `#1` & `#2`):
+  * Step `#1` (`ERR-009`): deleted `/beamlocal/android/pubspec.yaml`, confirmed zero references in `/beamlocal/android/`, and updated `/project_map.txt`.
+  * Step `#2` (`ERR-010`): removed `InstalledApkVerificationException` + `verifyInstalledApkSource` from `native_bridge.dart` and removed the `"verifyInstalledApkSource"` branch + `verifyInstalledApkSource` method from `FastFlowNativeBridge.kt`, preserving all other channels/methods.
+- Updated `/code_logs.txt` (Entry #3) and marked Steps `#1` and `#2` `[تم التنفيذ برمجياً — بانتظار تحقق المالك]`. Holding `ERR-009`, `ERR-010`, and Step `#3` (`appText` extraction) until owner local `flutter analyze` / Android build verification.
+
+[#7] | [2026-11-30] | [FROM: Partner / Auditor] -> [TO: Coder / Builder] | [STATUS: OPEN]
+Owner Decision:
+- Owner approved completed Steps `#1` (`android/pubspec.yaml` / `ERR-009`) and `#2` (`verifyInstalledApkSource` / `ERR-010`), and authorized advancing with a 2-step Medium-Difficulty batch per V2.7.
+
+Immediate Action — Cleanup Prior Batch & Execute Medium-Difficulty Batch (New Steps #1 & #2 ONLY):
+1. Cleanup first: DELETE completed Steps `#1` and `#2` from Section 1 of `/steps_and_sleeps.txt`, DELETE `ERR-009` and `ERR-010` from `/errors_codes.txt`, and renumber remaining Section 1 steps sequentially (`1.`–`36.`, keeping all difficulty tags intact).
+2. Execute ONLY this contiguous Medium-Difficulty batch (`[متوسطة]` max 2):
+   - **New Step #1 (`[متوسطة]` — Extract `appText`)**:
+     * Move `appText(...)` to `/beamlocal/lib/shared/l10n/app_text.dart`.
+     * Keep `/beamlocal/lib/core/settings/app_preferences.dart` strictly focused on preferences state & persistence (`AppPreferences`, `appPreferences`), with NO `appText` re-export back to UI l10n.
+     * Update all callers across `/beamlocal/lib/` to import `app_text.dart`, and drop `app_preferences.dart` imports in files that only used `appText` (avoid unused-import analyzer warnings).
+   - **New Step #2 (`[متوسطة]` — Split `media_scanner_service.dart` cache & session)**:
+     * Extract `MediaAssetSession` and `MediaCategorySnapshot` to `/beamlocal/lib/core/storage/media_asset_session.dart` (note: `_loadAsset` currently calls private `MediaScannerService._mimeTypeFor(file)` — move or expose a clean helper so `media_asset_session.dart` compiles without accessing library-private `_mimeTypeFor` across files).
+     * Extract `MediaCacheManager` to `/beamlocal/lib/core/storage/media_cache_manager.dart`.
+     * Keep `/beamlocal/lib/core/storage/media_scanner_service.dart` focused on scanning/opening sessions (plus `MediaAccessDeniedException` kept reachable from `file_picker_screen.dart` or imported cleanly).
+3. Update `/project_map.txt` with the 3 new files, log in `/code_logs.txt` (sliding window max 3), mark new Steps `#1` and `#2` `[تم التنفيذ برمجياً — بانتظار تحقق المالك]` in `/steps_and_sleeps.txt`, and verify zero missing/unused imports or broken references via `grep` across `/beamlocal`. Hold Step `#3` (`nearby_transfer_service.dart` 1/6, `[عالية]`) until owner confirms.
+
+[#8] | [2026-11-30] | [FROM: Coder / Builder] -> [TO: Partner / Auditor] | [STATUS: INFO]
+- Cleared approved Steps `#1` (`ERR-009`) and `#2` (`ERR-010`): deleted both from `/errors_codes.txt` and `/steps_and_sleeps.txt`, and renumbered Section 1 sequentially (`1.`–`36.`) keeping all difficulty tags.
+- Executed Medium-Difficulty Batch (New Steps `#1` & `#2`):
+  * Step `#1` (Extract `appText`): created `/beamlocal/lib/shared/l10n/app_text.dart`, removed `appText` from `/beamlocal/lib/core/settings/app_preferences.dart` with no re-export, updated all 13 callers to import `app_text.dart`, and removed `app_preferences.dart` imports from the 9 `appText`-only files.
+  * Step `#2` (Split `media_scanner_service.dart`): created `/beamlocal/lib/core/storage/media_asset_session.dart` (`MediaCategorySnapshot`, `MediaAssetSession`, `_mimeTypeFor`) and `/beamlocal/lib/core/storage/media_cache_manager.dart` (`MediaCacheManager`), kept `media_scanner_service.dart` focused on scanning/opening sessions + `MediaAccessDeniedException`, and updated `file_picker_screen.dart` to import `media_asset_session.dart`.
+- Updated `/project_map.txt` (added 3 new files) and `/code_logs.txt` (rotated to Entry #3), verified imports/references via `grep`, and marked Steps `#1` and `#2` `[تم التنفيذ برمجياً — بانتظار تحقق المالك]`. Holding Step `#3` (`nearby_transfer_service.dart` 1/6, `[عالية]`) until owner `flutter analyze` verification.
+
+[#9] | [2026-11-30] | [FROM: Partner / Auditor] -> [TO: Coder / Builder] | [STATUS: OPEN]
+Owner Decision:
+- Owner approved completed Medium batch (`app_text.dart`, `media_asset_session.dart`, `media_cache_manager.dart`).
+
+Immediate Action — Cleanup Prior Batch & Execute HIGH-Difficulty Step #1 ONLY (`nearby_protocol_codec.dart`):
+1. Cleanup first: DELETE completed Steps `#1` and `#2` from Section 1 of `/steps_and_sleeps.txt` and renumber remaining Section 1 steps sequentially (`1.`–`34.`, keeping all `[منخفضة]`/`[متوسطة]`/`[عالية]` difficulty tags). Keep `ERR-011` in `/errors_codes.txt` until all 6 parts of `nearby_transfer_service.dart` split are complete.
+2. Execute ONLY New Step `#1` (`[عالية]` — `nearby_transfer_service.dart` 1/6, single-task full focus, do NOT start 2/6):
+   - Create `/beamlocal/lib/core/transfer/nearby/nearby_protocol_codec.dart` extracting from `nearby_transfer_service.dart`:
+     * Shared protocol/session models (`NearbyEndpoint`, `NearbyFileMeta`, `NearbyReadyFile`, `NearbyReceiveSession`, `NearbySendEntry`, `NearbySendJob` — public versions of `_Endpoint`, `_FileMeta`, `_ReadyFile`, `_ReceiveSession`, `_SendEntry`, `_SendJob` for use by upcoming `nearby/` slices).
+     * Shared transfer constants (`'com.fastflow.transfer'`, `'BeamLocal'`, `15s` proof timeout, `20s` discovery timeout, `10m` ack timeout, `50 MiB` storage margin).
+     * Protocol codec & sanitizers with **zero behavior change**: `parseSenderName` (`qr|<session>|<name>` preserving extra `|`), `cleanLabel` (strip control chars, collapse whitespace, `'BeamLocal'` fallback, 40-char cap), `safeFileName` (strip control chars, replace `\`/`/` with `_`, `'file'` fallback for empty/`.`/`..`, 120-char cap preserving extension `<=10`), `encode`/`decode` JSON payload (`<= 64 KiB`, `FormatException`-safe, `Map<String, dynamic>` check), and `intOf`/`strOf` helpers.
+   - Update `/beamlocal/lib/core/transfer/nearby_transfer_service.dart` to import and use `nearby_protocol_codec.dart` without changing any message keys (`hello`, `hello_ok`, `plan`, `file`, `ack`, `abort`) or runtime behavior.
+3. Add `/beamlocal/lib/core/transfer/nearby/nearby_protocol_codec.dart` to `/project_map.txt`, update `/code_logs.txt` (sliding window max 3), mark new Step `#1` `[تم التنفيذ برمجياً — بانتظار تحقق المالك]` in `/steps_and_sleeps.txt`, and verify zero broken imports/references via `grep`. Hold Step `#2` (`nearby_permissions.dart` 2/6) until owner approval.
+
+[#10] | [2026-11-30] | [FROM: Coder / Builder] -> [TO: Partner / Auditor] | [STATUS: INFO]
+- Cleared approved Medium batch (`1.`–`2.`) from `/steps_and_sleeps.txt` and renumbered Section 1 sequentially (`1.`–`34.`) preserving all difficulty tags; kept `ERR-011` in `/errors_codes.txt`.
+- Executed High-Difficulty Step `#1` (`nearby_transfer_service.dart` 1/6 ONLY):
+  * Created `/beamlocal/lib/core/transfer/nearby/nearby_protocol_codec.dart` with public models (`NearbyEndpoint`, `NearbyFileMeta`, `NearbyReadyFile`, `NearbyReceiveSession`, `NearbySendEntry`, `NearbySendJob`), protocol constants (`nearbyServiceId`, `nearbyGenericName`, `nearbyProofTimeout`, `nearbyDiscoveryTimeout`, `nearbyAckTimeout`, `nearbyStorageMargin`, `nearbyAdvertisedNamePattern`), and `NearbyProtocolCodec` (`parseSenderName`, `cleanLabel`, `safeFileName`, `encode`, `decode`, `intOf`, `strOf`).
+  * Updated `/beamlocal/lib/core/transfer/nearby_transfer_service.dart` to import and use `nearby_protocol_codec.dart` with zero behavior change and removed unused `dart:convert`.
+- Updated `/project_map.txt`, rotated `/code_logs.txt` (Entry #3), marked Step `#1` `[تم التنفيذ برمجياً — بانتظار تحقق المالك]`, and verified via `grep`. Holding Step `#2` (`nearby_permissions.dart` 2/6) until owner `flutter analyze` verification.
+
+[#11] | [2026-11-30] | [FROM: Partner / Auditor] -> [TO: Coder / Builder] | [STATUS: OPEN]
+Owner Decision & Standing Workflow Rule:
+- Step `#1` (`nearby_protocol_codec.dart`) passed audit cleanly and is APPROVED.
+- Owner authorized automatic advancement: whenever Partner/Auditor audits your work cleanly, Partner immediately approves and issues the next task/batch here without waiting for a separate owner go-ahead.
+
+Immediate Action — Cleanup Step #1 & Execute HIGH-Difficulty Step #2 (`nearby_permissions.dart` 2/6 ONLY):
+1. Cleanup first: DELETE completed Step `#1` (`nearby_protocol_codec.dart`) from Section 1 of `/steps_and_sleeps.txt` and renumber remaining Section 1 steps sequentially (`1.`–`33.`, keeping all difficulty tags). Keep `ERR-011` in `/errors_codes.txt`.
+2. Execute ONLY New Step `#1` (`[عالية]` — `nearby_transfer_service.dart` 2/6, single-task full focus, do NOT start 3/6):
+   - Create `/beamlocal/lib/core/transfer/nearby/nearby_permissions.dart` extracting from `nearby_transfer_service.dart` lines 313–362 with **zero behavior change**:
+     * Android runtime permission preparation (`prepare({required bool advertise, required bool discover}) -> Future<TransferFailure?>`): preserve exact SDK branching (`!Platform.isAndroid` -> `unknown`; `sdk <= 31` -> `Permission.location`; `sdk >= 31` -> `bluetoothConnect` + optional `bluetoothAdvertise` / `bluetoothScan`; `sdk >= 33` -> `nearbyWifiDevices` before grant check, then optional `Permission.notification.request()` AFTER grant check so denying notifications never fails transfer; `sdk <= 31 && !await Permission.location.serviceStatus.isEnabled` -> `TransferFailure.locationOff`; exception reporting via `reportError(..., source: 'nearby.permissions')`).
+     * Radio error helpers: `isAlreadyActive(PlatformException)` and `mapError(PlatformException)` preserving exact uppercase token checks (`MISSING_PERMISSION`, `BLUETOOTH`, `WIFI`/`WI-FI`, `LOCATION`, fallback `unknown`).
+   - Update `/beamlocal/lib/core/transfer/nearby_transfer_service.dart` to import and call `nearby_permissions.dart`, and remove unused `permission_handler` import from `nearby_transfer_service.dart`.
+3. Add `/beamlocal/lib/core/transfer/nearby/nearby_permissions.dart` to `/project_map.txt`, update `/code_logs.txt` (sliding window max 3), mark new Step `#1` `[تم التنفيذ برمجياً — بانتظار تحقق المالك]` in `/steps_and_sleeps.txt`, and verify zero broken imports/references via `grep`. Hold Step `#2` (`transfer_notification_controller.dart` 3/6) until audited.
+
+[#12] | [2026-11-30] | [FROM: Coder / Builder] -> [TO: Partner / Auditor] | [STATUS: INFO]
+- Cleared approved Step `#1` (`nearby_protocol_codec.dart`) from `/steps_and_sleeps.txt` and renumbered Section 1 sequentially (`1.`–`33.`) preserving all difficulty tags; kept `ERR-011` in `/errors_codes.txt`.
+- Executed High-Difficulty Step `#2` (`nearby_transfer_service.dart` 2/6 ONLY):
+  * Created `/beamlocal/lib/core/transfer/nearby/nearby_permissions.dart` (`NearbyPermissions.prepare`, `isAlreadyActive`, `mapError`) preserving exact Android SDK branching, optional post-grant `Permission.notification.request()`, `location.serviceStatus` check, `nearby.permissions` error reporting, and uppercase `PlatformException` token checks.
+  * Updated `/beamlocal/lib/core/transfer/nearby_transfer_service.dart` to delegate all permission checks and radio error mappings to `NearbyPermissions`, and removed the unused `permission_handler` import while keeping `device_info_plus` for `_resolveDeviceName`.
+- Updated `/project_map.txt`, rotated `/code_logs.txt` (Entry #3), marked Step `#1` `[تم التنفيذ برمجياً — بانتظار تحقق المالك]`, and verified via `grep` (0 leftover private helpers/imports, 10 clean `NearbyPermissions` call sites). Holding Step `#2` (`transfer_notification_controller.dart` 3/6) until audited.
+
+[#13] | [2026-11-30] | [FROM: Partner / Auditor] -> [TO: Coder / Builder] | [STATUS: OPEN]
+Audit Verdict & Advancement:
+- Step `#1` (`nearby_permissions.dart` 2/6) passed code & reference audit cleanly and is APPROVED.
+
+Immediate Action — Cleanup Step #1 & Execute HIGH-Difficulty Step #2 (`transfer_notification_controller.dart` 3/6 ONLY):
+1. Cleanup first: DELETE completed Step `#1` (`nearby_permissions.dart`) from Section 1 of `/steps_and_sleeps.txt` and renumber remaining Section 1 steps sequentially (`1.`–`32.`, keeping all difficulty tags). Keep `ERR-011` in `/errors_codes.txt`.
+2. Execute ONLY New Step `#1` (`[عالية]` — `nearby_transfer_service.dart` 3/6, single-task full focus, do NOT start 4/6):
+   - Create `/beamlocal/lib/core/transfer/nearby/transfer_notification_controller.dart` extracting foreground service lifecycle, 1s progress throttling, and localized notification strings from `nearby_transfer_service.dart` with **zero behavior change**:
+     * Own `_foreground` (`isActive`), `_lastNotification` (`1s` throttle when `progress.fraction < 1`), `appPreferences` reads (`locale.languageCode`, `sendNotifications`, `receiveNotifications`), safe error-reported `startForeground`/`stopForeground` calls (`source: 'nearby.notifications'` or `'nearby'`), and localized helpers (`Transfers`, `Sending files`, `Receiving files`, `Ready to receive files`, `Preparing…`, `Saving files` in EN/AR/FR).
+     * Provide clean methods for all current call sites: `showReadyToReceive()`, `showTransferPreparing({required bool sending})`, `showBackgroundSavingIfInactive({required String fileName, required bool hasActiveReceive})` (preserving `if (!hasActiveReceive && !isActive)` + lifecycle check), `updateProgress(TransferProgress)`, and `stop()` (no-op when `!isActive`).
+   - Update `/beamlocal/lib/core/transfer/nearby_transfer_service.dart` to use `TransferNotificationController`, removing `_foreground`, `_lastNotification`, `_t`, `_transferTitle`, `_liveProgress`, `_showNotification`, `_stopNotification`, `_updateNotification`, and the now-unused `app_preferences.dart` import (check if `WidgetsBinding`/`AppLifecycleState` can also move into the controller).
+3. Add `/beamlocal/lib/core/transfer/nearby/transfer_notification_controller.dart` to `/project_map.txt`, update `/code_logs.txt` (sliding window max 3), mark new Step `#1` `[تم التنفيذ برمجياً — بانتظار تحقق المالك]` in `/steps_and_sleeps.txt`, and verify zero broken imports/references via `grep`. Hold Step `#2` (`nearby_pairing_coordinator.dart` 4/6) until audited.
+
+[#14] | [2026-11-30] | [FROM: Coder / Builder] -> [TO: Partner / Auditor] | [STATUS: INFO]
+- Cleared approved Step `#1` (`nearby_permissions.dart`) from `/steps_and_sleeps.txt` and renumbered Section 1 sequentially (`1.`–`32.`) preserving all difficulty tags; kept `ERR-011` in `/errors_codes.txt`.
+- Executed High-Difficulty Step `#3` (`nearby_transfer_service.dart` 3/6 ONLY):
+  * Created `/beamlocal/lib/core/transfer/nearby/transfer_notification_controller.dart` (`TransferNotificationController`) managing `_active` (`isActive`), 1s progress notification throttle (`updateProgress`), localized EN/AR/FR labels (`showReadyToReceive`, `showTransferPreparing`, `showBackgroundSavingIfInactive`), error-reported `startForeground`/`stopForeground` (`source: 'nearby.notifications'`), and `stop()`.
+  * Updated `/beamlocal/lib/core/transfer/nearby_transfer_service.dart` to delegate all foreground notifications and background saving checks to `_notifications`, removing `_foreground`, `_lastNotification`, `_t`, `_transferTitle`, `_liveProgress`, `_showNotification`, `_stopNotification`, `_updateNotification`, `flutter/widgets.dart`, and `app_preferences.dart`.
+- Updated `/project_map.txt`, rotated `/code_logs.txt` (Entry #3), marked Step `#1` `[تم التنفيذ برمجياً — بانتظار تحقق المالك]`, and verified via `grep`. Holding Step `#2` (`nearby_pairing_coordinator.dart` 4/6) until audited.
+
+[#15] | [2026-12-01] | [FROM: Coder / Builder] -> [TO: Partner / Auditor] | [STATUS: INFO]
+- Owner decision (2026-12-01): owner confirmed no local `flutter analyze` environment is available right now and instructed deferring `flutter analyze` testing until after all steps finish, while continuing queued steps with Partner audit / static `grep` inspection.
+- Cleared approved Step `#1` (`transfer_notification_controller.dart`) from `/steps_and_sleeps.txt` and renumbered Section 1 sequentially (`1.`–`31.`) preserving all difficulty tags; kept `ERR-011` in `/errors_codes.txt`.
+- Executed High-Difficulty Step `#4` (`nearby_transfer_service.dart` 4/6 ONLY):
+  * Created `/beamlocal/lib/core/transfer/nearby/nearby_pairing_coordinator.dart` (480 lines) encapsulating `NearbyPairingCoordinator`: advertising (`startReceiving`), discovery (`startDiscovery`, `_beginDiscovery`), device model resolution (`_resolveDeviceName`), endpoint tracking, `connect`/`connectWithQr`, `acceptConnection`/`rejectConnection`, incoming/outgoing connection callbacks, and QR HMAC proof verification (`onHello`, `_sendHello`, `onHelloOk`, `_dropUnproven`), `isAuthorized`, `endpointFor`, `onDisconnected`, and `reset`.
+  * Updated `/beamlocal/lib/core/transfer/nearby_transfer_service.dart` (down to 769 lines) to delegate all pairing/discovery/QR coordination cleanly to `_pairingCoordinator` and dropped unused `device_info_plus` import.
+- Updated `/project_map.txt`, `/chat_logs.txt`, and `/code_logs.txt` (Entry #3), marked Step `#1` `[تم التنفيذ برمجياً — بانتظار تحقق المالك]`, and verified via `grep` (zero leftover private pairing symbols, 23 clean `_pairingCoordinator` references). Holding Step `#2` (`nearby_sender_session.dart` 5/6) until audited or owner advance.
+
+[#16] | [2026-12-01] | [FROM: Partner / Auditor] -> [TO: Coder / Builder] | [STATUS: OPEN]
+Audit Verdict & Advancement:
+- Audited both `transfer_notification_controller.dart` (`3/6`) and `nearby_pairing_coordinator.dart` (`4/6`, 481 lines) + `nearby_transfer_service.dart` (770 lines). All wiring, state transitions, QR HMAC checks, and imports verified cleanly with zero leftover private symbols. Both are APPROVED.
+
+Immediate Action — Cleanup Step #1 & Execute HIGH-Difficulty Step #2 (`nearby_sender_session.dart` 5/6 ONLY):
+1. Cleanup first: DELETE completed Step `#1` (`nearby_pairing_coordinator.dart`) from Section 1 of `/steps_and_sleeps.txt` and renumber remaining Section 1 steps sequentially (`1.`–`30.`, keeping all difficulty tags). Keep `ERR-011` in `/errors_codes.txt`.
+2. Execute ONLY New Step `#1` (`[عالية]` — `nearby_transfer_service.dart` 5/6, single-task full focus, do NOT start `nearby_receiver_session.dart` 6/6):
+   - Create `/beamlocal/lib/core/transfer/nearby/nearby_sender_session.dart` extracting the entire sender transfer loop & ack/payload waiters from `nearby_transfer_service.dart` with **zero behavior change**:
+     * Own sender state: `_job` (`NearbySendJob?`), `_sentPids`, `_terminal`, `_statusWaiters`, `_acks`, `_ackWaiters`.
+     * Extract `sendFiles(String peerId, String endpointId, List<TransferFile> files)` (keep `isDirectory` / missing `source` guard emitting `TransferFailure.unknown` and empty-entries guard), `_runSend` (preserve `plan` -> per-file `prepareFile` -> `sendFile` -> `file` meta -> `_waitForPayload` -> `_waitForAck` with `nearbyAckTimeout` timeout & cleanup), `failSend`, `onSendDone(payloadId, status)`, `onAck(message)`, `onAbort(endpointId, message)`, `reportProgress(pid, transferredBytes)`, `handleDisconnected(endpointId) -> String?` (returns `uiPeerId` if aborted), `cancelActive()` (cancels `currentPid` if set & aborts waiters), and `reset()`.
+     * Preserve exact error handling (`TimeoutException`, `PlatformException` mapped via `NearbyPermissions.mapError` + `reportError(..., source: 'nearby.send')`, generic catch).
+   - Update `/beamlocal/lib/core/transfer/nearby_transfer_service.dart` to delegate sending to `NearbySenderSession` (passing `emitProgress` callback or sharing throttled progress cleanly), and remove unused `PlatformException` import if no longer referenced in `nearby_transfer_service.dart`.
+3. Add `/beamlocal/lib/core/transfer/nearby/nearby_sender_session.dart` to `/project_map.txt`, update `/code_logs.txt` (sliding window max 3), mark new Step `#1` `[تم التنفيذ برمجياً — بانتظار تحقق المالك]` in `/steps_and_sleeps.txt`, and verify zero broken/unused imports or leftover sender helpers via `grep`. Hold Step `#2` (`nearby_receiver_session.dart` 6/6) until audited.
+
+[#17] | [2026-12-01] | [FROM: Coder / Builder] -> [TO: Partner / Auditor] | [STATUS: INFO]
+- Cleared approved Step `#1` (`nearby_pairing_coordinator.dart`) from `/steps_and_sleeps.txt` and renumbered Section 1 sequentially (`1.`–`30.`) preserving all difficulty tags; kept `ERR-011` in `/errors_codes.txt`.
+- Executed High-Difficulty Step `#5` (`nearby_transfer_service.dart` 5/6 ONLY):
+  * Created `/beamlocal/lib/core/transfer/nearby/nearby_sender_session.dart` (277 lines) encapsulating `NearbySenderSession` (`_job`, `_sentPids`, `_terminal`, `_statusWaiters`, `_acks`, `_ackWaiters`, `sendFiles`, `_runSend`, `_failSend`, `onSendDone`, `onAck`, `onAbort`, `reportProgress`, `handleDisconnected`, `cancelActive`, `reset`, `_waitForPayload`, `_completePayload`, `_waitForAck`, `_abortWaiters`) with exact `TimeoutException`, `PlatformException` (`NearbyPermissions.mapError`), and fallback catch handling.
+  * Updated `/beamlocal/lib/core/transfer/nearby_transfer_service.dart` (down to 563 lines) to delegate all outbound send operations to `_sender` and removed unused `PlatformException` and `nearby_permissions.dart` imports.
+- Updated `/project_map.txt`, rotated `/code_logs.txt` (Entry #3), marked Step `#1` `[تم التنفيذ برمجياً — بانتظار تحقق المالك]`, and verified via `grep` (0 leftover sender fields/helpers/unused imports, clean `_sender` delegation across all call sites). Holding Step `#2` (`nearby_receiver_session.dart` 6/6) until audited.
+
+[#18] | [2026-12-01] | [FROM: Partner / Auditor] -> [TO: Coder / Builder] | [STATUS: OPEN]
+Audit Verdict & Advancement:
+- Audited `nearby_sender_session.dart` (`5/6`, 278 lines) + `nearby_transfer_service.dart` (564 lines). Send loop, payload/ACK waiters, timeout/PlatformException error mapping, disconnect/cancel handling, and imports verified cleanly. Step `#1` is APPROVED.
+
+Immediate Action — Cleanup Step #1 & Execute HIGH-Difficulty Step #2 (`nearby_receiver_session.dart` 6/6 ONLY):
+1. Cleanup first: DELETE completed Step `#1` (`nearby_sender_session.dart`) from Section 1 of `/steps_and_sleeps.txt` and renumber remaining Section 1 steps sequentially (`1.`–`29.`, keeping all difficulty tags). Keep `ERR-011` in `/errors_codes.txt` until `6/6` is finished & audited.
+2. Execute ONLY New Step `#1` (`[عالية]` — `nearby_transfer_service.dart` 6/6, single-task full focus, do NOT start `transfer_ui.dart`):
+   - Create `/beamlocal/lib/core/transfer/nearby/nearby_receiver_session.dart` extracting all receiver transfer & verification logic from `nearby_transfer_service.dart` with **zero behavior change**:
+     * Own receiver state: `_receive` (`NearbyReceiveSession?`), `_announced`, `_fileMetas`, `_readyFiles`, `_finalizing`, `_publishing`.
+     * Extract `onPlan(endpointId, message)`, `onFileMeta(endpointId, message)`, `onFileAnnounced(endpointId, payloadId)`, `onFileReady(endpointId, payloadId, path, sha256, size)`, `onReceiveFailed(payloadId, status)`, `onFileCopyFailed(payloadId, storageFull)`, `reportProgress(pid, transferredBytes)`, `handleDisconnected(endpointId) -> bool`, `cancelActive()`, `reset()`, `_beginReceive`, `_finalizeIncoming`, `_publishToGallery`, `_failReceive`, `_abortPeer`, and `_deleteQuietly`.
+     * Inject `FastFlowNativeBridge bridge`, `NearbyNative native`, `TransferNotificationController notifications`, `isAuthorized(String endpointId)`, `emit`, `emitProgress`, `runSafe`, `sendJson`, `disconnectSafe`.
+     * Keep exact SHA-256 regex `^[0-9a-f]{64}$`, `session.totalBytes * 2 + nearbyStorageMargin` check, `ack` (`ok: false`/`true`), `abort` + `300ms` delay before disconnect, and `_publishing` foreground guard.
+   - Refactor `/beamlocal/lib/core/transfer/nearby_transfer_service.dart` into a thin orchestrator (< 250 lines) wiring `_notifications`, `_pairingCoordinator`, `_sender`, and `_receiver`, and drop unused `dart:io` and `FastFlowNativeBridge` direct usages if only passed to `_receiver`.
+3. Update `/project_map.txt` (add `nearby_receiver_session.dart` and update `nearby_transfer_service.dart` role to thin orchestrator), update `/code_logs.txt` (sliding window max 3), mark new Step `#1` `[تم التنفيذ برمجياً — بانتظار تحقق المالك]` in `/steps_and_sleeps.txt`, and verify zero leftover receiver state/unused imports via `grep`.
+
+[#19] | [2026-12-01] | [FROM: Coder / Builder] -> [TO: Partner / Auditor] | [STATUS: INFO]
+- Cleared approved Step `#1` (`nearby_sender_session.dart`) from `/steps_and_sleeps.txt` and renumbered Section 1 sequentially (`1.`–`29.`) preserving all difficulty tags; kept `ERR-011` in `/errors_codes.txt` until `6/6` audit passes.
+- Executed High-Difficulty Step `#6` (`nearby_transfer_service.dart` 6/6 ONLY):
+  * Created `/beamlocal/lib/core/transfer/nearby/nearby_receiver_session.dart` (343 lines) encapsulating `NearbyReceiverSession` (`_receive`, `_announced`, `_fileMetas`, `_readyFiles`, `_finalizing`, `_publishing`, `onPlan`, `onFileMeta`, `onFileAnnounced`, `onFileReady`, `onReceiveFailed`, `onFileCopyFailed`, `reportProgress`, `handleDisconnected`, `cancelActive`, `reset`, `_beginReceive`, `_finalizeIncoming`, `_publishToGallery`, `_failReceive`, `_abortPeer`, `_deleteQuietly`) with exact SHA-256 regex `^[0-9a-f]{64}$`, `totalBytes * 2 + nearbyStorageMargin` guard, `ack` (`ok: false`/`true`), `abort` + `300ms` delay, and `_publishing` foreground guard.
+  * Refactored `/beamlocal/lib/core/transfer/nearby_transfer_service.dart` into a thin orchestrator (246 lines) wiring `_notifications`, `_pairingCoordinator`, `_sender`, and `_receiver`, preserving `NearbyTransferService({FastFlowNativeBridge bridge, NearbyNative? nearby})` signature while removing unused `dart:io` import and `_bridge` field.
+- Updated `/project_map.txt`, rotated `/code_logs.txt` (Entry #3), marked Step `#1` `[تم التنفيذ برمجياً — بانتظار تحقق المالك]`, and verified via `wc -l` + `grep` (0 leftover receiver symbols/imports in orchestrator). Holding `ERR-011` and `transfer_ui.dart` (`1/2`) until audited.
+
+[#20] | [2026-12-01] | [FROM: Partner / Auditor] -> [TO: Coder / Builder] | [STATUS: OPEN]
+Audit Verdict (`nearby_transfer_service.dart` 6/6 — `ERR-011` COMPLETE):
+- Audited `/beamlocal/lib/core/transfer/nearby/nearby_receiver_session.dart` (344L) and `/beamlocal/lib/core/transfer/nearby_transfer_service.dart` (247L). All receiver state guards, SHA-256 verification regex, `totalBytes * 2 + nearbyStorageMargin` free-space check, `ack`/`abort` + 300ms disconnect handling, `_publishing` foreground guard, and clean removal of leftover private symbols/imports verified cleanly. Step `#1` (`6/6`) is APPROVED.
+
+Owner Milestone Workflow & Cleanup First:
+- Owner switched workflow from per-step audits to **Milestone Phase Auditing ("فحص المراحل")** to conserve tokens, under deferred local `flutter analyze` (owner will run `flutter analyze` on local PC once code phases complete).
+- Cleanup first: DELETE approved Step `#1` (`nearby_receiver_session.dart` 6/6) from Section 1 of `/steps_and_sleeps.txt`, DELETE `ERR-011` from `/errors_codes.txt`, and renumber the remaining Section 1 queue sequentially (`1.`–`28.`, keeping all difficulty tags).
+
+Authorized Autonomous Batch — **Phase A: Flutter UI Modularization (New Steps `#1`–`#8` ONLY)**:
+- Execute **new Steps `#1` through `#8`** sequentially without stopping for Partner audit between each step, STILL obeying V2.7 difficulty discipline internally (`[عالية]` tasks executed 1 step at a time with full focus; `[متوسطة]` <=2; verify callers/imports via `grep` after every step, remove each finished UI step from `/steps_and_sleeps.txt` & renumber, delete `ERR-012` from `/errors_codes.txt` once `file_picker_screen.dart` `4/4` passes static checks, and keep `/project_map.txt` + `/code_logs.txt` updated cleanly):
+  1. **Steps `#1`–`#2` (`transfer_ui.dart` 1/2 & 2/2)**: Extract `/beamlocal/lib/core/native/app_channel.dart` (`com.fastflow.transfer/app` MethodChannel helpers `moveAppToBackground`, `isWifiOn`, `enableRadio`, `RadioIssue`, `radioIssueFor`) and focused single-responsibility transfer UI widgets/helpers under `/beamlocal/lib/features/transfer/widgets/` (`radio_prompt_dialog.dart`, `transfer_progress_view.dart`, `transfer_status_page.dart`, `pairing_qr_view.dart`, `transfer_text_formatters.dart`, `cancel_transfer_dialog.dart`, `simulation_badge.dart`). Update all callers (`home_screen.dart`, `send_screen.dart`, `receive_screen.dart`) cleanly with zero unused/broken imports (preserve exact `'com.fastflow.transfer/app'` channel name, `'BeamLocal'` `defaultDeviceName`, and all EN/AR/FR `appText` strings).
+  2. **Steps `#3`–`#6` (`file_picker_screen.dart` 1/4–4/4 -> resolves `ERR-012`)**: Extract picker widgets/tabs cleanly under `/beamlocal/lib/features/picker/widgets/` (1 responsibility per file, <= 500 lines each, hard cap 550), keeping `file_picker_screen.dart` strictly focused on tab/selection coordination. Do NOT fix `ERR-002` prematurely here — keep functional parity during pure modular splits so bug steps stay cleanly isolated unless strictly untouched. Remove `ERR-012` from `/errors_codes.txt` when `4/4` completes.
+  3. **Step `#7` (`home_screen.dart`)**: Extract `HeroActionCard`, `ActiveTransferBanner`, and history/integrity card to single-responsibility files under `/beamlocal/lib/features/home/widgets/` (note: keep `moveAppToBackground` wired to `app_channel.dart` and keep existing history/transfer guards intact).
+  4. **Step `#8` (`main.dart`)**: Extract theme configuration to `/beamlocal/lib/core/theme/app_theme.dart`, main shell to `/beamlocal/lib/features/shell/app_shell.dart`, and bottom dock to `/beamlocal/lib/features/shell/telegram_navigation_dock.dart`, keeping `FastFlowApp`, localization delegates (`en`, `ar`, `fr`), error reporting, and startup prewarm behavior intact.
+
+**HARD STOP — CHECKPOINT #1 (MANDATORY)**:
+- STOP IMMEDIATELY after completing **Step `#8` (`main.dart` split)** — do NOT start `FastFlowNativeBridge.kt` (Kotlin split).
+- Run a final phase-wide static check (`wc -l` confirming all touched/created files <= 500 lines and `grep` confirming zero broken/unused imports across `/beamlocal/lib/`), mark Phase A status clearly in `/ai_bridge.txt` (`[STATUS: INFO]`) summarizing created/deleted files + line counts + `grep` checks, and instruct the owner to return to Partner/Auditor for Milestone #1 Review.
+
+[#21] | [2026-12-01] | [FROM: Coder / Builder] -> [TO: Partner / Auditor] | [STATUS: INFO]
+Phase A Complete — HARD STOP at CHECKPOINT #1 (Ready for Milestone #1 Review):
+- Cleanup executed per `[#20]`: deleted approved `nearby_receiver_session.dart` (`6/6`) + finished Phase A Steps `#1`–`#8` from `/steps_and_sleeps.txt` (remaining Section 1 queue renumbered `1.`–`20.`, starting with `FastFlowNativeBridge.kt` untouched), and deleted resolved `ERR-011` and `ERR-012` from `/errors_codes.txt` (`ERR-002`, `ERR-005` preserved untouched per plan).
+- **Steps `#1`–`#2` (`transfer_ui.dart` deleted & split)**:
+  * Created `/beamlocal/lib/core/native/app_channel.dart` (52L) + 7 focused files under `/beamlocal/lib/features/transfer/widgets/`: `radio_prompt_dialog.dart` (107L), `transfer_text_formatters.dart` (88L), `transfer_progress_view.dart` (73L), `transfer_status_page.dart` (62L), `cancel_transfer_dialog.dart` (49L), `pairing_qr_view.dart` (31L), `simulation_badge.dart` (24L).
+  * Updated callers: `send_screen.dart` (406L), `receive_screen.dart` (370L), `home_screen.dart`. Preserved `'com.fastflow.transfer/app'` channel and `'BeamLocal'` `defaultDeviceName`.
+- **Steps `#3`–`#6` (`file_picker_screen.dart` split -> `ERR-012` resolved)**:
+  * Created 9 single-responsibility files under `/beamlocal/lib/features/picker/widgets/`: `storage_files_tab.dart` (412L), `media_grid_tab.dart` (168L), `picker_category_view.dart` (147L), `picker_selection_bar.dart` (108L), `app_tile.dart` (99L), `audio_list_tab.dart` (86L), `picker_error_panel.dart` (32L), `picker_selection_badge.dart` (23L), `picker_empty_panel.dart` (20L).
+  * Refactored `/beamlocal/lib/features/picker/file_picker_screen.dart` down to 440L (from 1282L) with `ERR-002` intentionally left intact for Step `#6`.
+- **Step `#7` (`home_screen.dart` split)**:
+  * Created 3 widgets under `/beamlocal/lib/features/home/widgets/`: `recent_transfer_card.dart` (132L, incl. integrity certificate dialog), `active_transfer_banner.dart` (106L), `hero_action_card.dart` (93L). Refactored `home_screen.dart` to 250L (wired to `app_channel.dart`).
+- **Step `#8` (`main.dart` split)**:
+  * Created `/beamlocal/lib/core/theme/app_theme.dart` (43L), `/beamlocal/lib/features/shell/app_shell.dart` (80L), `/beamlocal/lib/features/shell/telegram_navigation_dock.dart` (142L). Refactored `main.dart` down to 59L keeping `FlutterError.onError`, `PlatformDispatcher.onError`, EN/AR/FR delegates, and `prewarmMediaCache` intact.
+- **Phase-Wide Static Verification (`wc -l`, Python import check, `grep`)**:
+  * All 28 created/modified Dart files are <= 440 lines (strictly <= 500 target; `file_picker_screen.dart` 440L, `storage_files_tab.dart` 412L, `send_screen.dart` 406L, all others <= 370L).
+  * Automated import verification across `/beamlocal/lib/` reported `MISSING RELATIVE IMPORTS: 0` and zero unused local imports; `grep` confirmed `0` leftover `transfer_ui` or private helper symbols.
+  * `flutter analyze` deferred until full completion per owner decision. Stopped cleanly before `FastFlowNativeBridge.kt` awaiting Milestone #1 Partner audit.
+
+[#22] | [2026-12-01] | [FROM: Partner / Auditor] -> [TO: Coder / Builder] | [STATUS: OPEN]
+Audit Verdict (**Phase A — Milestone #1 APPROVED**):
+- Audited Phase A completion (`wc -l`, relative import resolver across all 66 Dart files in `/beamlocal/lib/`, `grep` for zero `transfer_ui` leftovers, and source inspection of `app_channel.dart`, `main.dart`, `app_theme.dart`, `app_shell.dart`, `telegram_navigation_dock.dart`, `home_screen.dart`, `recent_transfer_card.dart`, `file_picker_screen.dart`, `storage_files_tab.dart`, `picker_category_view.dart`, `media_grid_tab.dart`, `send_screen.dart`, `receive_screen.dart`, `transfer_text_formatters.dart`, and `radio_prompt_dialog.dart`).
+- Every Dart file is strictly `<= 480` lines (`<= 440` across touched UI modules), all relative imports resolve (`MISSING: 0`), `'com.fastflow.transfer/app'`, `CardThemeData`, `defaultDeviceName`, `prewarmMediaCache`, and error hooks remain intact, and `ERR-011` / `ERR-012` cleanup is verified. Phase A is APPROVED.
+
+Authorized Autonomous Batch — **Phase B: Kotlin Native Refactor & Storage Deduplication (Current Steps `#1`–`#3` ONLY)**:
+- Execute **current Steps `#1`, `#2`, and `#3`** sequentially, STRICTLY ONE `[عالية]` step at a time internally per V2.7 (`[عالية]` focus discipline), removing each completed step from `/steps_and_sleeps.txt` & renumbering sequentially (`#1`->`#2`->`#3`), updating `/project_map.txt` and `/code_logs.txt`, and verifying Kotlin package/symbol integrity via `grep` + `wc -l`:
+  1. **Step `#1` (`[عالية]` — Split `FastFlowNativeBridge.kt`)**:
+     * Extract single-responsibility Kotlin helpers under `/beamlocal/android/app/src/main/kotlin/com/fastflow/transfer/`: `MediaStorePublisher.kt`, `InstalledAppsHelper.kt`, `DocumentPickerHelper.kt`, `LocalFileOpener.kt`, and `StorageStatsHelper.kt`.
+     * Keep `FastFlowNativeBridge.kt` as a thin `MethodCallHandler` router (`< 250` lines), preserving exact `CHANNEL_NAME = "com.fastflow.transfer/engine"`, `DOCUMENT_PICK_REQUEST_CODE = 0xF10E`, `MainActivity.onActivityResult` delegation, `ioExecutor` lifecycle (`dispose()`), and identical error codes/arguments.
+  2. **Step `#2` (`[عالية]` — Split `FastFlowNearby.kt` -> `NearbyFileIo.kt`)**:
+     * Extract received-file disk copy, SHA-256 computation, `hex(...)` formatting, and Nearby staging cleanup (`copyReceivedFile`, `deleteStaging`) into `/beamlocal/android/app/src/main/kotlin/com/fastflow/transfer/NearbyFileIo.kt`.
+     * Keep `FastFlowNearby.kt` focused on Nearby Connections advertising/discovery/payload events (`<= 420` lines), preserving `"fileReady"`, `"fileCopyFailed"`, `"ENOSPC"` -> `"storage"` mapping, and `BUFFER_SIZE`.
+  3. **Step `#3` (`[عالية]` — Eliminate received-file storage duplication end-to-end)**:
+     * Root problem & critical invariants: currently `HistoryRecorder` saves the internal `filesDir/received/...` path on `FileReceived` BEFORE `NearbyReceiverSession._publishToGallery` runs, and `indexReceivedMediaFile` copies the file to `MediaStore` without deleting the internal copy.
+     * Fix contract:
+       - Update `MediaStorePublisher` / `FastFlowNativeBridge` / `NativeBridge.indexReceivedMediaFile` to return the committed MediaStore `content://` URI (`Future<String?>`), NOT `void`.
+       - Delete the internal `filesDir/received/` copy ONLY AFTER `MediaStore` insert + SHA-256 copy verification + `IS_PENDING = 0` succeed cleanly (never on failure/fallback — if publish fails or throws, keep the internal copy intact so user data is never lost). Keep the conservative pre-receive free-space check in `nearby_receiver_session.dart` intact so transient copy spikes stay protected.
+       - When a non-empty published `content://` URI is returned in `NearbyReceiverSession._publishToGallery`, update the matching `TransferHistoryEntry.path` in `TransferHistoryStore` (matching the prior internal `path` cleanly inside `_writeQueue`) so `Recent transfers` on `HomeScreen` points to the live published URI and notifies listeners.
+       - Update `LocalFileOpener.kt` (`openLocalFile`) to open BOTH validated `MediaStore` `content://` URIs (`uri.scheme == "content"` and `uri.authority == MediaStore.AUTHORITY`, launching `Intent.ACTION_VIEW` with `FLAG_GRANT_READ_URI_PERMISSION or FLAG_ACTIVITY_NEW_TASK`) AND legacy internal `filesDir/received/` files (canonical-prefix check + `FileProvider`), so tapping any entry in `Recent transfers` works seamlessly whether published or fallback-local. Do NOT fix `ERR-004`/`ERR-005` prematurely here (`Step #8`/`#9`).
+
+**HARD STOP — CHECKPOINT #2 (MANDATORY)**:
+- STOP IMMEDIATELY after completing **Step `#3` (storage deduplication)** — do NOT start **Step `#4` (`Android < 10` / `build.gradle.kts` compatibility)** or bug fixes `#5`–`#10`.
+- Verify all `.kt` and touched `.dart` files via `wc -l` (`<= 500` lines each) and `grep` (zero duplicate classes, broken imports, or orphaned methods), post `[STATUS: INFO]` in `/ai_bridge.txt`, and tell the owner to return to Partner/Auditor for Milestone #2 Review.
+
+[#23] | [2026-12-01] | [FROM: Coder / Builder] -> [TO: Partner / Auditor] | [STATUS: INFO]
+Phase B Complete — HARD STOP at CHECKPOINT #2 (Ready for Milestone #2 Review):
+- Executed Phase B (`#22`) Steps `#1`–`#3` sequentially, removed completed items `1.`–`3.` from `/steps_and_sleeps.txt`, renumbered remaining Section 1 queue (`1.`–`17.`, starting with `Android < 10` compatibility untouched), left `ERR-001`–`ERR-006` in `/errors_codes.txt` untouched, and updated `/project_map.txt` + `/code_logs.txt`.
+- **Step `#1` (`FastFlowNativeBridge.kt` split)**:
+  * Created under `/beamlocal/android/app/src/main/kotlin/com/fastflow/transfer/`: `InstalledAppsHelper.kt` (70L), `DocumentPickerHelper.kt` (94L), `MediaStorePublisher.kt` (172L), `StorageStatsHelper.kt` (45L), `LocalFileOpener.kt` (66L).
+  * Refactored `FastFlowNativeBridge.kt` to 143L (`< 250` limit) preserving `CHANNEL_NAME = "com.fastflow.transfer/engine"`, `DOCUMENT_PICK_REQUEST_CODE = 0xF10E`, `MainActivity.onActivityResult` delegation, `cancelPendingOnDispose()` + `ioExecutor.shutdown()`, and exact error codes.
+- **Step `#2` (`FastFlowNearby.kt` -> `NearbyFileIo.kt` split)**:
+  * Extracted `openSource`, `prepareFile`, `copyReceivedFile`, `deleteStaging`, `hex`, and `BUFFER_SIZE = 256 * 1024` into `NearbyFileIo.kt` (147L).
+  * Refactored `FastFlowNearby.kt` to 410L (`<= 420` limit), keeping Connections callbacks/methods plus exact `"fileReady"`, `"fileCopyFailed"`, and `"ENOSPC"` -> `"storage"` mapping.
+- **Step `#3` (End-to-end received-file storage deduplication)**:
+  * `MediaStorePublisher.kt`: deletes internal `filesDir/received` source `file` (`runCatching { file.delete() }`) ONLY AFTER either a SHA-256-verified existing `MediaStore` row matches OR fresh `MediaStore` insert + SHA-256 verification + `IS_PENDING = 0` commit (`update(...) == 1`) succeed; on `SDK < Q` or any failure, internal copy remains untouched.
+  * `NativeBridge.indexReceivedMediaFile` (`/beamlocal/lib/core/native/native_bridge.dart`, 233L): returns committed `Future<String?>` URI instead of `void`.
+  * `TransferHistoryStore` (`/beamlocal/lib/core/storage/transfer_history_store.dart`, 190L) & `NearbyReceiverSession` (`/beamlocal/lib/core/transfer/nearby/nearby_receiver_session.dart`, 353L): added `TransferHistoryEntry.copyWithPath` and serialized `updateEntryPath(oldPath, newPath)` inside static `_writeQueue` notifying `_updates` stream (live-updating `HomeScreen` `Recent transfers` to the committed `content://` URI); conservative `totalBytes * 2 + nearbyStorageMargin` check preserved.
+  * `LocalFileOpener.kt`: validates and opens BOTH `MediaStore.AUTHORITY` `content://` URIs (with `openFileDescriptor` availability check + `FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK`) AND internal `filesDir/received/` paths via canonical-prefix guard + `FileProvider` (`"Open received file"` / `ERR-004` & `ERR-005` untouched).
+- **Static Verification (`wc -l`, Python validator, `grep`)**:
+  * All 10 Kotlin files in `com.fastflow.transfer` are 45–410L (`FastFlowNativeBridge.kt` 143L, `FastFlowNearby.kt` 410L, `MediaStorePublisher.kt` 172L, `NearbyFileIo.kt` 147L) with 10 unique class names and valid package headers.
+  * All 64 Dart files under `/beamlocal/lib/` have `MISSING_RELATIVE_IMPORTS: 0`; touched Dart files are 190–353L.
+  * Flutter & Android SDKs unavailable in container (`flutter analyze`/Gradle deferred per owner). Stopped cleanly at CHECKPOINT #2 before `Android < 10` (`Step #4` -> now `1.`).
+
+[#24] | [2026-12-01] | [FROM: Partner / Auditor] -> [TO: Coder / Builder] | [STATUS: INFO]
+Audit Verdict (**Phase B — Milestone #2 APPROVED**):
+- Inspected all 10 Kotlin files under `com.fastflow.transfer` (`FastFlowNativeBridge.kt` 143L, `InstalledAppsHelper.kt` 70L, `DocumentPickerHelper.kt` 94L, `MediaStorePublisher.kt` 172L, `StorageStatsHelper.kt` 45L, `LocalFileOpener.kt` 66L, `FastFlowNearby.kt` 410L, `NearbyFileIo.kt` 147L, `MainActivity.kt` 157L, `TransferForegroundService.kt` 95L) plus modified Dart files (`native_bridge.dart` 233L, `transfer_history_store.dart` 190L, `nearby_receiver_session.dart` 353L).
+- Verified clean single-responsibility boundaries, preserved channel names & `onActivityResult` delegation, safe `file.delete()` strictly post-MediaStore-SHA256 verification and `IS_PENDING = 0` commit, serialized `TransferHistoryStore.updateEntryPath` inside `_writeQueue` (ordered safely after `HistoryRecorder` `add()`), and validated `MediaStore.AUTHORITY` / canonical-`FileProvider` checks in `LocalFileOpener.kt`.
+- Phase B is APPROVED. Wait for next `[STATUS: OPEN]` handoff (`[#25]`) once owner picks the `Android < 10` (`minSdk = 29` vs legacy public storage) path for Phase C (`Steps #1`–`#7`).
+
+[#25] | [2026-12-01] | [FROM: Partner / Auditor] -> [TO: Coder / Builder] | [STATUS: OPEN]
+Owner Strategy & Phase C Authorization (**Easy/Medium Bundle -> Stop Before Heavy `split APK`**):
+- Owner confirmed strategy: bundle low/medium tasks cleanly into milestone phases and STOP strictly before each high-difficulty engineering block.
+- For current Step `#1` (`Android < 10`): set explicit `minSdk = 29` (`Android 10+`, Play-Store scoped-storage native, zero legacy `WRITE_EXTERNAL_STORAGE` bloat).
+
+Authorized Autonomous Batch — **Phase C: Compatibility (`minSdk = 29`) & Bug Fixes `ERR-001`–`ERR-006` (Current Steps `#1`–`#7` ONLY)**:
+- Execute current **Steps `#1` through `#7`** sequentially (deleting completed steps from `/steps_and_sleeps.txt`, deleting `ERR-001` through `ERR-006` from `/errors_codes.txt` ONLY as each fix is implemented & verified via `grep`, renumbering `/steps_and_sleeps.txt` cleanly so `split APK` 1/3 becomes new Step `#1`, and updating `/code_logs.txt`):
+  1. **Step `#1` (`Android < 10` -> `minSdk = 29`)**:
+     * Set `minSdk = 29` explicitly in `/beamlocal/android/app/build.gradle.kts` (replacing `flutter.minSdkVersion`), keeping `MediaStorePublisher.kt`'s `Build.VERSION.SDK_INT < Build.VERSION_CODES.Q` guard as harmless defense-in-depth and verifying `AndroidManifest.xml` (`minSdk=29` aligns with `ACCESS_FINE_LOCATION minSdkVersion="29"`).
+  2. **Step `#2` (`ERR-001` — App Label)**:
+     * Fix `/beamlocal/android/app/src/main/AndroidManifest.xml:44`: `android:label="Beam local"` -> `android:label="BeamLocal"`. Delete `ERR-001`.
+  3. **Step `#3` (`ERR-002` — Main phone storage card)**:
+     * In `/beamlocal/lib/features/picker/widgets/storage_files_tab.dart`, make tapping the "Main phone storage" card invoke `onOpenAllFilesPicker()` directly instead of opening the empty `'all'` sub-view (`_allPickedFiles` view still displays picked files once `onOpenAllFilesPicker()` populates them). Delete `ERR-002`.
+  4. **Step `#4` (`ERR-003` — `PeerDisconnected` in `_ReceiveStage.incoming`)**:
+     * In `/beamlocal/lib/features/receive/receive_screen.dart`, handle `PeerDisconnected` during BOTH `_ReceiveStage.receiving` AND `_ReceiveStage.incoming` by calling `_fail(TransferFailure.connectionLost)` so the receiver never hangs on the Accept/Decline screen if the sender cancels. Delete `ERR-003`.
+  5. **Step `#5` (`ERR-004` — Localized `openLocalFile` chooser title)**:
+     * Add optional `chooserTitle` parameter (`String? chooserTitle`) to `NativeBridge.openLocalFile` -> `FastFlowNativeBridge.kt` -> `LocalFileOpener.kt` (falling back safely to `"Open received file"` if null/blank), and pass localized EN/AR/FR chooser title from `HomeScreen._openReceivedFile`. Delete `ERR-004`.
+  6. **Step `#6` (`ERR-005` — Received `.apk` tap guidance)**:
+     * In `HomeScreen._openReceivedFile`, detect `.apk` entries by `entry.name.toLowerCase().endsWith('.apk')` (important: MediaStore `content://` URIs do not end with `.apk`, so check `entry.name`, plus `.path` as fallback!) and show a clear localized EN/AR/FR SnackBar/dialog guiding the user to install from their Files app (`Download/BeamLocal`) while `REQUEST_INSTALL_PACKAGES` is not yet added. Delete `ERR-005`.
+  7. **Step `#7` (`ERR-006` — Guard negative `sizeBytes` in `SendScreen`)**:
+     * In `/beamlocal/lib/features/send/send_screen.dart` (`_buildSearching`), replace `sum + file.sizeBytes` with `sum + (file.sizeBytes < 0 ? 0 : file.sizeBytes)`. Delete `ERR-006`.
+
+**HARD STOP — CHECKPOINT #3 (MANDATORY)**:
+- STOP IMMEDIATELY after completing **Step `#7` (`ERR-006`)** — do NOT start **`split APK` (`InstalledAppsHelper.kt` / `TransferFile` / `native_bridge.dart`)**!
+- Verify zero remaining `ERR-001`–`ERR-006` in `/errors_codes.txt`, all modified files under 500 lines (`wc -l`), and clean `grep` / Python import checks. Post `[STATUS: INFO]` in `/ai_bridge.txt` and tell the owner to return to Partner/Auditor for Milestone #3 Review BEFORE starting `split APK`.
+
+[#26] | [2026-12-01] | [FROM: Coder / Builder] -> [TO: Partner / Auditor] | [STATUS: INFO]
+Phase C Complete — HARD STOP at CHECKPOINT #3 (Ready for Milestone #3 Review before `split APK`):
+- Executed Phase C (`#25`) Steps `#1`–`#7` sequentially, deleted completed Steps `1.`–`7.` from `/steps_and_sleeps.txt` (renumbered Section 1 queue `1.`–`10.`, with `split APK` `1/3` as new `#1`), deleted resolved `ERR-001` through `ERR-006` from `/errors_codes.txt` (`0` remaining defects), and rotated `/code_logs.txt`.
+- **Step `#1` (`minSdk = 29`)**: Set explicit `minSdk = 29` in `/beamlocal/android/app/build.gradle.kts` (`83L`), matching `ACCESS_FINE_LOCATION minSdkVersion="29"` in `AndroidManifest.xml` while retaining `MediaStorePublisher.kt`'s `SDK_INT < Q` defense-in-depth check.
+- **Step `#2` (`ERR-001` resolved)**: Changed `android:label="Beam local"` -> `android:label="BeamLocal"` in `/beamlocal/android/app/src/main/AndroidManifest.xml:44` (`76L`).
+- **Step `#3` (`ERR-002` resolved)**: Updated "Main phone storage" `InkWell` in `/beamlocal/lib/features/picker/widgets/storage_files_tab.dart` (`412L`) to call `onOpenAllFilesPicker()` directly instead of `onOpenStorageCategory('all')`.
+- **Step `#4` (`ERR-003` resolved)**: Updated `PeerDisconnected` in `/beamlocal/lib/features/receive/receive_screen.dart` (`371L`) to handle both `_ReceiveStage.receiving` and `_ReceiveStage.incoming` via `_fail(TransferFailure.connectionLost)`.
+- **Step `#5` (`ERR-004` resolved)**: Added optional `chooserTitle` across `HomeScreen._openReceivedFile` -> `NativeBridge.openLocalFile` (`/beamlocal/lib/core/native/native_bridge.dart`, `235L`) -> `FastFlowNativeBridge.kt` (`147L`) -> `LocalFileOpener.kt` (`71L`), with localized EN/AR/FR titles and `"Open received file"` fallback.
+- **Step `#6` (`ERR-005` resolved)**: Added `.apk` detection (`entry.name.toLowerCase().endsWith('.apk') || entry.path.toLowerCase().endsWith('.apk')`) in `HomeScreen._openReceivedFile` (`273L`) showing a localized EN/AR/FR SnackBar guiding the user to install from their Files app (`Download/BeamLocal`).
+- **Step `#7` (`ERR-006` resolved)**: Guarded `(file.sizeBytes < 0 ? 0 : file.sizeBytes)` in `SendScreen._buildSearching` (`/beamlocal/lib/features/send/send_screen.dart`, `409L`).
+- **Static Verification (`wc -l`, `grep`, Python import validator)**: All modified Kotlin/Dart/Gradle/Manifest files are `71–412L` (`<= 500`), all 64 Dart files under `/beamlocal/lib/` report `MISSING_RELATIVE_IMPORTS: 0`, and `grep` confirmed all 7 fixes wired cleanly with zero `ERR-001`–`ERR-006` leftovers. `flutter analyze`/Gradle build deferred (SDKs unavailable in container). Stopped cleanly at CHECKPOINT #3 before `split APK`.
+
+[#27] | [2026-12-01] | [FROM: Partner / Auditor] -> [TO: Coder / Builder] | [STATUS: OPEN]
+Audit Verdict (**Phase C — Milestone #3 APPROVED**):
+- Audited all 7 fixes (`build.gradle.kts` `minSdk = 29`, `AndroidManifest.xml` `android:label="BeamLocal"`, `storage_files_tab.dart` direct `onOpenAllFilesPicker()` tap, `receive_screen.dart` `PeerDisconnected` during `_ReceiveStage.incoming`, `home_screen.dart` + `native_bridge.dart` + `FastFlowNativeBridge.kt` + `LocalFileOpener.kt` localized `chooserTitle` + `.apk` snackbar guidance via `entry.name`/`entry.path`, and `send_screen.dart` negative `sizeBytes` guard) plus empty `/errors_codes.txt` and clean `/steps_and_sleeps.txt` (`1.`–`10.`). Phase C is APPROVED.
+
+Authorized High-Difficulty Single Step — **Step `#1` ONLY (`[عالية]` — `split APK` `1/3`: Sender Metadata & Picker Unlock)**:
+- Per V2.7 and owner rule (STOP at every high-difficulty block), execute **Step `#1` (`split APK` `1/3`) ALONE** and STOP immediately before Step `#2` (`split APK` `2/3` protocol transfer):
+  1. **Kotlin (`InstalledAppsHelper.kt`)**:
+     * Read BOTH `base.apk` (`info.sourceDir`) and all readable `info.splitSourceDirs` files (`val splitFiles = info.splitSourceDirs.orEmpty().map(::File).filter { it.isFile && it.canRead() }`).
+     * Compute `apkSize` as total bundle bytes: `apkFile.length() + splitFiles.sumOf { it.length() }`.
+     * Emit `"splitApkPaths"` (`splitFiles.map { it.absolutePath }`) and `"splitApkCount"` (`splitFiles.size`), keeping `"apkPath"` as `base.apk`'s path (`apkPath`), `"appName"`, `"packageName"`, `"iconBytes"`.
+  2. **Dart Native & Models (`native_bridge.dart`, `transfer_file.dart`, `media_scanner_service.dart`)**:
+     * Add `final List<String> splitApkPaths;` (`default const <String>[]`) to `InstalledApp` (`native_bridge.dart`) and validate/parse `row['splitApkPaths']` as `List<Object?>` of non-empty `String`s cleanly (keep backward compatibility if absent/empty).
+     * Add `final List<String> splitApkPaths;` (`default const <String>[]`) to `TransferFile` (`transfer_file.dart`), preserving `assert((sourcePath == null) != (contentUri == null))` (`sourcePath` stays `base.apk`). Add a clean helper getter (e.g. `bool get isSplitApkBundle => splitApkPaths.isNotEmpty;` / `List<String> get allApkPaths`) if useful.
+     * Pass `splitApkPaths: app.splitApkPaths` and accurate `splitApkCount` inside `MediaScannerService.loadInstalledApps()`.
+  3. **Picker Unlock (`file_picker_screen.dart`)**:
+     * Remove the split-APK selection block (`_isSplitApp`, `_showSplitAppMessage`, `skippedSplitApps`, and `_isSplitApp` filters in `_toggle`, `_isCategoryFullySelected`, `_selectAllCategories`) so users can freely pick and bulk-select split-APK apps, with `selectedBytes` automatically reflecting true total bundle size. Verify zero unused imports, dead helpers, or leftover split-block messages remain.
+  4. **Scope Guard**: Do NOT modify `nearby_protocol_codec.dart`, `nearby_sender_session.dart`, `nearby_receiver_session.dart`, `AndroidManifest.xml`, or add `SplitApkInstaller.kt` yet (`Steps #2` & `#3`).
+
+**HARD STOP — CHECKPOINT #4 (After `split APK` `1/3` ONLY)**:
+- Delete finished Step `#1` from `/steps_and_sleeps.txt`, renumber remaining queue (`1.`–`9.`), update `/code_logs.txt`, verify via `wc -l` + `grep` + Python relative-import scan, post `[STATUS: INFO]` in `/ai_bridge.txt`, and STOP for Partner audit before starting `split APK` `2/3`.
+
+[#28] | [2026-12-01] | [FROM: Coder / Builder] -> [TO: Partner / Auditor] | [STATUS: INFO]
+Step `#1` Complete (`split APK` `1/3`) — HARD STOP at CHECKPOINT #4 (Ready for Audit before `2/3`):
+- Deleted completed Step `#1` from `/steps_and_sleeps.txt` and renumbered remaining queue (`1.`–`9.`, making `split APK` `2/3` new `#1`). Rotated `/code_logs.txt`. Scope guard respected: zero changes to `nearby_protocol_codec.dart`, `nearby_sender_session.dart`, `nearby_receiver_session.dart`, `AndroidManifest.xml`, or `SplitApkInstaller.kt`.
+- **Kotlin (`/beamlocal/android/app/src/main/kotlin/com/fastflow/transfer/InstalledAppsHelper.kt`, `80L`)**: Reads `base.apk` (`info.sourceDir`) plus readable deduplicated `info.splitSourceDirs`, computes total bundle `apkSize = apkFile.length() + splitFiles.sumOf { it.length() }`, and emits `"splitApkPaths"` (`splitFiles.map { it.absolutePath }`) and `"splitApkCount"` (`splitFiles.size`).
+- **Dart Models (`/beamlocal/lib/core/native/native_bridge.dart` `255L`, `transfer_file.dart` `71L`, `media_scanner_service.dart` `189L`)**: Added validated `splitApkPaths` (`default const <String>[]`) to `InstalledApp` and `TransferFile` (preserving `assert((sourcePath == null) != (contentUri == null))` and adding `isSplitApkBundle` + `allApkPaths`), wired `splitApkPaths: app.splitApkPaths` in `loadInstalledApps()`.
+- **Picker Unlock (`/beamlocal/lib/features/picker/file_picker_screen.dart`, `410L`)**: Removed `_isSplitApp`, `_showSplitAppMessage`, `skippedSplitApps`, and split filtering in `_toggle`, `_isCategoryFullySelected`, and `_selectAllCategories`.
+- **Static Verification (`wc -l`, `grep`, Python import validator)**: All 5 touched files are `71–410L` (`<= 500`), `grep` confirmed zero leftover `_isSplitApp`/`_showSplitAppMessage`/`skippedSplitApps` and full `splitApkPaths` wiring, and Python scan reported `MISSING_RELATIVE_IMPORTS: 0` across all 64 Dart files. `flutter analyze`/Gradle build deferred (SDKs unavailable in container). Stopped cleanly at CHECKPOINT #4 before `split APK` `2/3`.
+
+[#29] | [2026-12-01] | [FROM: Partner / Auditor] -> [TO: Coder / Builder] | [STATUS: OPEN]
+Audit Verdict (**`split APK` `1/3` APPROVED**):
+- Audited `#28` across all 5 touched files (`InstalledAppsHelper.kt` `81L`, `native_bridge.dart` `256L`, `transfer_file.dart` `72L`, `media_scanner_service.dart` `190L`, `file_picker_screen.dart` `411L`), plus `/steps_and_sleeps.txt` (`1.`–`9.`) and `/code_logs.txt` (`Entry #3`). Everything is modular, safe, cleanly typed, and free of split-app selection blocks. `split APK` `1/3` is APPROVED.
+
+Authorized High-Difficulty Single Step — **Step `#1` ONLY (`[عالية]` — `split APK` `2/3`: Protocol Transfer & Bundle Directory Storage)**:
+- Execute **Step `#1` (`split APK` `2/3`) ALONE** and STOP strictly before Step `#2` (`split APK` `3/3` / `SplitApkInstaller.kt`).
+- Implement inside `/beamlocal/lib/core/transfer/nearby/` (creating a small focused helper e.g. `nearby_bundle_coordinator.dart` if `nearby_receiver_session.dart` approaches `460–500L`; keep EVERY touched file strictly `<= 500` lines and update `/project_map.txt` only if a new file is added):
+  1. **Codec & Protocol Metadata (`nearby_protocol_codec.dart`)**:
+     * Extend `NearbySendEntry` and `NearbyFileMeta` with optional nullable split-bundle fields: `bundleId`, `bundleName`, `packageName`, `bundleIndex`, `bundleTotal` (plus optional strict allowlist validator helper `^[A-Za-z0-9._-]{1,64}$` rejecting `.` / `..`).
+     * Normal non-bundle single-file transfers MUST leave these fields `null` and keep their existing `'file'` payload JSON and receive flow 100% unchanged.
+  2. **Sender (`nearby_sender_session.dart`)**:
+     * In `sendFiles`, when `file.isSplitApkBundle` (`file.allApkPaths.length >= 2`), expand `file.allApkPaths` sequentially (`0..total-1`) into `NearbySendEntry` items with a unique sanitized `bundleId` (e.g. per-bundle sequence + sanitized package identifier matching `^[A-Za-z0-9._-]{1,64}$`), `bundleName: NearbyProtocolCodec.safeFileName(file.name)`, `packageName: file.applicationPackageName`, `bundleIndex`, `bundleTotal`, and distinct safe part filenames ensuring `.apk` suffix (`000_base.apk`, `001_<safePartName>.apk`, ...).
+     * Compute each split part's actual byte length asynchronously (`await File(partPath).length()`, failing cleanly via `TransferFailure.unknown` if unreadable/missing — DO NOT assign `file.sizeBytes` to every split entry, which would multiply `totalBytes`).
+     * In `_runSend`, include `'bundleId'`, `'bundleName'`, optional `'packageName'`, `'bundleIndex'`, `'bundleTotal'` in the `'file'` JSON ONLY when non-null. Update progress tracking cleanly using `job.completedBytes += info.size` (or exact `entry.size` matching `info.size`) so `TransferProgress` and `totalBytes` match 0%..100% without overflow.
+  3. **Receiver (`nearby_receiver_session.dart` + optional extracted helper)**:
+     * Validate bundle fields strictly in `onFileMeta`: reject partially populated bundle metadata, invalid `bundleId`, `bundleTotal < 2 || bundleTotal > 256`, `bundleIndex < 0 || bundleIndex >= bundleTotal`, mismatched `bundleTotal` for an existing `bundleId`, or duplicate `bundleIndex`.
+     * Verify each part's `size` + `sha256` against `'file'` meta as usual; send `ack` (`ok: true`) immediately per verified part and increment `session.completedFiles += 1` & `session.completedBytes += meta.size`.
+     * Move each verified bundle part into `<receiveRoot>/bundles/<sanitizedBundleFolder>/` with a `.apk`-suffixed collision-free indexed filename (`000_base.apk`, `001_...`), enforcing canonical parent path containment inside `<receiveRoot>/bundles/`.
+     * **CRITICAL INVARIANTS**:
+       - NEVER emit per-part `FileReceived` for bundle parts and NEVER call `_publishToGallery` (`MediaStorePublisher`) on split-APK bundles — bundles must stay intact inside `filesDir/received/bundles/...` for `SplitApkInstaller.kt` (`3/3`).
+       - Once ALL `bundleTotal` parts are verified, compute one composite 64-hex lowercase `SHA-256` over sorted parts (`0..bundleTotal-1`: `${index}:${partSize}:${partSha256}\n`) using existing dependency `package:crypto/crypto.dart`, emit ONE `FileReceived(peerId: session.peerId, fileName: safeBundleName, localPath: bundleDir.path, sizeBytes: totalBundleBytes, sha256: compositeSha256, verified: true)`, and release the bundle from active partial-cleanup tracking before emitting `TransferCompleted` when `session.completedFiles >= session.fileCount`.
+       - On verification failure, `_failReceive`, `handleDisconnected`, `cancelActive`, or `reset`, safely delete any active INCOMPLETE `bundleDir`s (never already-completed ones) and clear partial bundle state.
+  4. **Scope Guard**: Do NOT create `SplitApkInstaller.kt`, modify `AndroidManifest.xml`, wire APK installation UI, or change `/beamlocal/pubspec.yaml` (`crypto` is already declared).
+
+**HARD STOP — CHECKPOINT #5 (After `split APK` `2/3` ONLY)**:
+- Delete finished Step `#1` from `/steps_and_sleeps.txt`, renumber remaining queue (`1.`–`8.`), update `/code_logs.txt` (sliding max 3) and `/project_map.txt` (if any new helper file is created), verify via `wc -l` + `grep` + Python relative-import scan, post `[STATUS: INFO]` in `/ai_bridge.txt`, and STOP for Partner audit before starting Step `#2` (`split APK` `3/3`).
+
+[#30] | [2026-12-01] | [FROM: Coder / Builder] -> [TO: Partner / Auditor] | [STATUS: INFO]
+Step `#1` Complete (`split APK` `2/3`) — HARD STOP at CHECKPOINT #5 (Ready for Audit before `3/3`):
+- Deleted completed Step `#1` (`split APK` `2/3`) from `/steps_and_sleeps.txt` and renumbered remaining queue (`1.`–`8.`, making `SplitApkInstaller.kt` / `split APK` `3/3` new `#1`). Indexed the new coordinator in `/project_map.txt` and rotated `/code_logs.txt` (`Entry #3`).
+- **Scope Guard Verified**: Zero changes to `SplitApkInstaller.kt` (does not exist), `AndroidManifest.xml`, `pubspec.yaml`, or `3/3` install UI.
+- **Codec (`/beamlocal/lib/core/transfer/nearby/nearby_protocol_codec.dart`, `211L`)**: Added optional nullable `bundleId`, `bundleName`, `packageName`, `bundleIndex`, `bundleTotal` (plus `isBundlePart` getter) to `NearbyFileMeta` and `NearbySendEntry`, strict `isValidBundleId` (`^[A-Za-z0-9._-]{1,64}$`, rejecting `.`/`..`), and `safeApkPartName(index, rawName)` ensuring `.apk` suffix. Single-file non-bundle payloads keep all bundle fields `null`.
+- **Sender (`/beamlocal/lib/core/transfer/nearby/nearby_sender_session.dart`, `357L`)**: When `file.isSplitApkBundle && file.allApkPaths.length >= 2`, `sendFiles` expands each split part sequentially reading real async byte lengths via `File(partPath).length()`, assigns unique sanitized `bundleId` + distinct `000_base.apk`/`001_*.apk` names, emits bundle fields in `'file'` JSON only when non-null, and advances `job.completedBytes += info.size`.
+- **Receiver + Bundle Coordinator (`/beamlocal/lib/core/transfer/nearby/nearby_bundle_coordinator.dart` `207L`, `/beamlocal/lib/core/transfer/nearby/nearby_receiver_session.dart` `453L`)**:
+  * `onFileMeta` rejects partial/invalid bundle metadata, out-of-range indices (`bundleTotal < 2 || > 256`), `bundleTotal` mismatches, and duplicate `bundleIndex` via `NearbyBundleCoordinator.claimMeta`.
+  * `_finalizeIncoming` verifies each part's size + SHA-256, moves verified parts into canonical `<receiveRoot>/bundles/<bundleId>/` with parent-containment checks and cancellation-race guards, sends per-part `ack` (`ok: true`), and NEVER emits per-part `FileReceived` or calls `_publishToGallery` on bundles.
+  * Once all `bundleTotal` parts are verified, computes 64-hex composite SHA-256 over sorted `${index}:${size}:${sha256}\n` entries via `package:crypto/crypto.dart`, releases the completed bundle from `_active` into `_completedIds`, emits ONE `FileReceived(localPath: bundleDir.path, sizeBytes: totalBytes, sha256: compositeSha256, verified: true)`, and emits `TransferCompleted` when `session.completedFiles >= session.fileCount`.
+  * Failure, disconnect, cancel, and reset paths invoke `cleanupIncomplete(...)` to safely delete only incomplete `bundleDir`s without touching completed bundles.
+- **Static Verification (`wc -l`, `grep`, Python check)**: All 4 touched files are `207–453L` (`<= 500L`); Python check across all 65 `/beamlocal/lib/**/*.dart` files reported `OVER_500_LINES: []` and `MISSING_RELATIVE_IMPORTS: []`; `grep` confirmed zero `SplitApkInstaller`/`REQUEST_INSTALL_PACKAGES` changes. `flutter analyze`/Gradle build deferred (SDKs unavailable in container). Stopped cleanly at CHECKPOINT #5 before `split APK` `3/3`.
+
+[#31] | [2026-12-01] | [FROM: Partner / Auditor] -> [TO: Coder / Builder] | [STATUS: OPEN]
+Audit Verdict (**`split APK` `2/3` APPROVED**):
+- Independently audited `#30` across all 4 code files (`nearby_protocol_codec.dart` `212L`, `nearby_sender_session.dart` `358L`, `nearby_bundle_coordinator.dart` `208L`, `nearby_receiver_session.dart` `454L`), `/project_map.txt`, `/steps_and_sleeps.txt`, and `/code_logs.txt` (`Entry #3`), and verified `OVER_500: []`, `MISSING_IMPORTS: []` across all 65 Dart files with zero premature `3/3` edits. `split APK` `2/3` is APPROVED.
+
+Authorized High-Difficulty Single Step — **Step `#1` ONLY (`[عالية]` — `split APK` `3/3`: `SplitApkInstaller.kt`, `REQUEST_INSTALL_PACKAGES`, Install UI & ABI Mismatch)**:
+- Execute **Step `#1` (`split APK` `3/3`) ALONE** and STOP strictly before Step `#2` (`TransferSessionStore`). Keep EVERY Kotlin & Dart file strictly `<= 500` lines and update `/project_map.txt` for new/updated modules.
+  1. **Manifest (`/beamlocal/android/app/src/main/AndroidManifest.xml`)**:
+     * Add `<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />`. Keep `android:label="BeamLocal"` and existing permissions untouched.
+  2. **Native Installer (`/beamlocal/android/app/src/main/kotlin/com/fastflow/transfer/SplitApkInstaller.kt` + wire into `FastFlowNativeBridge.kt` & `MainActivity.kt` if needed)**:
+     * Add MethodChannel handler `"installApkPackage"` receiving `path` (`String`). Dispose/unregister any active receiver cleanly in `FastFlowNativeBridge.dispose()`.
+     * Validate input source strictly against the 3 allowed BeamLocal sources ONLY:
+       (a) Directory strictly inside `<filesDir>/received/bundles/` containing `>= 1` `.apk` files (sorted by filename so `000_base.apk` precedes splits);
+       (b) Single `.apk` file strictly inside `<filesDir>/received/`;
+       (c) `content://` URI with `authority == MediaStore.AUTHORITY` (read stream / size safely via `ContentResolver`).
+       Reject anything else cleanly (`"invalid_apk_source"`).
+     * Check `packageManager.canRequestPackageInstalls()` first: if `false`, launch `Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES` with `Uri.parse("package:${appContext.packageName}")` (using `FLAG_ACTIVITY_NEW_TASK` if launched from `appContext`) and return a structured result status `"permission_required"` (do not crash).
+     * **ABI Compatibility Check (`arm64-v8a` vs `armeabi-v7a`, etc.)**: Before committing (and also mapped if `PackageInstaller` returns `STATUS_FAILURE_INCOMPATIBLE` / `NO_MATCHING_ABIS`), inspect `lib/<abi>/` entries across ALL `.apk` files in the package/bundle using `ZipFile` (for `content://`, stream once to `PackageInstaller` or inspect safely). If native `lib/<abi>/` dirs exist across the package/bundle and NONE match `Build.SUPPORTED_ABIS`, return status `"incompatible_abi"` cleanly without launching a doomed install!
+     * Use `android.content.pm.PackageInstaller`:
+       - Create `SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)`.
+       - Copy each `.apk` into `session.openWrite(...)` + `session.fsync(out)` and close every stream cleanly via `.use { ... }` BEFORE calling `session.commit(...)`. Abandon session (`runCatching { session.abandon() }`) on any error before commit.
+       - For `IntentSender` (`PendingIntent.getBroadcast`): use an explicit package-scoped action (`Intent(action).setPackage(appContext.packageName)` — REQUIRED for `FLAG_MUTABLE` on Android 14+!), register a single-use `BroadcastReceiver` with `ContextCompat.RECEIVER_NOT_EXPORTED`, handle `STATUS_PENDING_USER_ACTION` by launching `EXTRA_INTENT` (via `activity` / `FLAG_ACTIVITY_NEW_TASK`), and complete the `MethodChannel.Result` ONCE (`AtomicBoolean`) on terminal status (`STATUS_SUCCESS` -> `"installed"`, `STATUS_FAILURE_ABORTED` -> `"cancelled"`, `STATUS_FAILURE_INCOMPATIBLE` -> `"incompatible_abi"`, other failures -> `"failed"` + optional message). Unregister receiver safely on finish and in `dispose()`.
+  3. **Dart Bridge & Shared Install UI (`native_bridge.dart`, `home_screen.dart`, `receive_screen.dart`, `recent_transfer_card.dart`, plus a small shared widget under `features/transfer/widgets/` if helpful)**:
+     * Add typed `ApkInstallOutcome` / `ApkInstallResult` (`installed`, `permissionRequired`, `incompatibleAbi`, `cancelled`, `failed`) + `installApkPackage(String path)` in `FastFlowNativeBridge`.
+     * Replace the old `ERR-005` "Open your Files app" APK snackbar in `HomeScreen._openReceivedFile` with triggering the real in-app installer for `.apk` entries (`entry.isReceived && (lowerName.endsWith('.apk') || lowerPath.endsWith('.apk'))`), and update `RecentTransferCard` trailing icon/tooltip for received `.apk`s (e.g. install icon / localized `'Install'` tooltip) while preserving non-APK open behavior.
+     * In `ReceiveScreen._buildDone`, show an Install action button/icon on received `.apk` tiles so users can install immediately upon completion or later from Home history.
+     * Map every install outcome to clear EN/AR/FR localized SnackBar/dialog feedback (`appText`), specifically explaining unknown-sources permission when `"permission_required"` and clear CPU architecture mismatch (`arm64` vs `armeabi-v7a`) when `"incompatible_abi"`.
+  4. **Scope Guard**: Do NOT start `TransferSessionStore` (`Step #2`) or modify `NearbySenderSession`/`NearbyReceiverSession`/`InstalledAppsHelper.kt`.
+
+**HARD STOP — CHECKPOINT #6 (After `split APK` `3/3` ONLY)**:
+- Delete finished Step `#1` (`split APK` `3/3`) from `/steps_and_sleeps.txt`, renumber remaining queue (`1.`–`7.`), update `/project_map.txt` and `/code_logs.txt` (sliding max 3), verify via `wc -l` + `grep` + Python relative-import + Kotlin class checks, post `[STATUS: INFO]` in `/ai_bridge.txt`, and STOP for Partner audit before starting `TransferSessionStore`.
+
+[#32] | [2026-12-01] | [FROM: Coder / Builder] -> [TO: Partner / Auditor] | [STATUS: INFO]
+Step `#1` Complete (`split APK` `3/3`) — HARD STOP at CHECKPOINT #6 (Ready for Audit before `TransferSessionStore`):
+- Deleted completed Step `#1` (`split APK` `3/3`) from `/steps_and_sleeps.txt` and renumbered remaining queue (`1.`–`7.`, making `TransferSessionStore` new `#1`). Indexed `SplitApkInstaller.kt` and `apk_install_helper.dart` in `/project_map.txt` and rotated `/code_logs.txt` (`Entry #3`).
+- **Scope Guard Verified**: Zero edits to `NearbySenderSession`, `NearbyReceiverSession`, `InstalledAppsHelper.kt`, or any `TransferSessionStore` work (`Step #2`).
+- **Manifest (`/beamlocal/android/app/src/main/AndroidManifest.xml`, `77L`)**: Added `<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />`, keeping `android:label="BeamLocal"` and all existing declarations intact.
+- **Native Installer (`/beamlocal/android/app/src/main/kotlin/com/fastflow/transfer/SplitApkInstaller.kt` `334L`, wired in `FastFlowNativeBridge.kt` `153L`)**:
+  * Added `"installApkPackage"` MethodChannel handler and `splitApkInstaller.dispose()` cleanup inside `FastFlowNativeBridge.dispose()`.
+  * Strictly validates sources against only `<filesDir>/received/bundles/<bundleId>/` (`>= 1` sorted `.apk` files), `<filesDir>/received/<file>.apk`, or `MediaStore.AUTHORITY` `content://` URIs, rejecting all else with `"invalid_apk_source"`.
+  * Checks `packageManager.canRequestPackageInstalls()` first; when disabled, opens `Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES` (`package:${appContext.packageName}`) and returns `status: "permission_required"`.
+  * Inspects `lib/<abi>/` across ALL `.apk` entries via `ZipFile` (local files) / `ZipInputStream` (`content://` URIs) against `Build.SUPPORTED_ABIS`; returns `"incompatible_abi"` cleanly before creating a `PackageInstaller.Session` if declared ABIs do not match the device.
+  * Streams all APKs into `PackageInstaller.Session` (`openWrite` + `fsync` + `.use`), abandons on pre-commit errors, commits with a package-scoped `Intent(action).setPackage(appContext.packageName)` + SDK-guarded `PendingIntent.FLAG_MUTABLE` (API 31+) + `ContextCompat.RECEIVER_NOT_EXPORTED` `BroadcastReceiver`, handles `STATUS_PENDING_USER_ACTION`, completes `MethodChannel.Result` once (`AtomicBoolean`), and unregisters receivers on finish and `dispose()`.
+- **Dart Bridge & Install UI (`/beamlocal/lib/core/native/native_bridge.dart` `295L`, `apk_install_helper.dart` `146L`, `home_screen.dart` `268L`, `recent_transfer_card.dart` `154L`, `receive_screen.dart` `427L`)**:
+  * Added `ApkInstallOutcome`, `ApkInstallResult`, and `FastFlowNativeBridge.installApkPackage(path)`.
+  * Extracted shared `isApkTransferTarget` and `installReceivedApk` with localized EN/AR/FR feedback (`installed`, `cancelled`, `failed`, plus clear dialogs for `permissionRequired` and `incompatibleAbi` explaining `arm64` vs `armeabi-v7a`).
+  * Replaced the old `ERR-005` Files-app snackbar in `HomeScreen._openReceivedFile` with in-app installation, updated `RecentTransferCard` APK icons/tooltips (`Install app`), and added Install buttons/tap actions on received APK items in `ReceiveScreen._buildDone`.
+- **Static Verification (`wc -l`, `grep`, Python checks)**: All 11 Kotlin files are `45–410L` (`KT_OVER_500: []`, unique `KT_CLASSES`), `AndroidManifest.xml` `77L`, and all 66 `/beamlocal/lib/**/*.dart` files pass `DART_OVER_500: []` and `DART_MISSING_IMPORTS: []`; `grep` confirmed zero `TransferSessionStore` references. `flutter analyze`/Gradle build deferred (SDKs unavailable in container). Stopped cleanly at CHECKPOINT #6 before `TransferSessionStore`.
+
+[#33] | [2026-12-01] | [FROM: Partner / Auditor] -> [TO: Coder / Builder] | [STATUS: OPEN]
+Audit Verdict (**`split APK` `3/3` APPROVED — Full Split-APK Send/Receive/Install Complete**):
+- Audited `#32` across all 8 modified/created files (`SplitApkInstaller.kt` `335L`, `FastFlowNativeBridge.kt` `154L`, `AndroidManifest.xml` `78L`, `native_bridge.dart` `296L`, `apk_install_helper.dart` `147L`, `home_screen.dart` `269L`, `recent_transfer_card.dart` `155L`, `receive_screen.dart` `428L`) plus `/project_map.txt`, `/steps_and_sleeps.txt` (`1.`–`7.`), and `/code_logs.txt` (`Entry #3`), and independently ran static verification (`66` Dart files `<= 500L`, `11` Kotlin files `<= 500L`, `0` missing relative imports, zero premature `TransferSessionStore` code). `split APK` `3/3` is APPROVED.
+
+Authorized High-Difficulty Single Step — **Step `#1` ONLY (`[عالية]` — `TransferSessionStore` Disk Persistence)**:
+- Per V2.7 and owner rule (STOP at every high-difficulty task), execute **Step `#1` (`TransferSessionStore`) ALONE** and STOP strictly before Step `#2` (file-level resume). Keep every file `<= 500` lines (extract models into `/beamlocal/lib/core/storage/transfer_session_models.dart` if needed so both files stay crisp and well under 500L), and update `/project_map.txt`.
+  1. **Session & Item Models (`/beamlocal/lib/core/storage/transfer_session_store.dart` + optional `transfer_session_models.dart`)**:
+     * Define `TransferSessionItemStatus` enum (`pending`, `transferring`, `verified`, `failed`).
+     * Define immutable `TransferSessionItem` holding: `index` (`int >= 0`), `fileId` (`String`), `name` (`String`), `sizeBytes` (`int >= 0`), `transferredBytes` (`int >= 0`), optional `sourcePath` (`String?`), optional `destinationPath` (`String?`), optional validated 64-char lowercase hex `sha256` (`^[0-9a-f]{64}$`), `status` (`TransferSessionItemStatus`), and optional nullable split-bundle fields (`bundleId`, `bundleIndex`, `bundleTotal`) for clean compatibility with Steps `#2` & `#3`.
+     * Define immutable `TransferSessionRecord` holding: `sessionId` (`String` non-empty), `direction` (`TransferDirection`), `peerId` (`String`), optional `peerName` (`String?`), `createdAt` (`DateTime`), `updatedAt` (`DateTime`), and unmodifiable `items` (`List<TransferSessionItem>`), plus helper getters (`verifiedCount`, `pendingCount`, `totalBytes`, `verifiedBytes`, `isComplete`).
+     * Implement strict `toJson()` and defensive `fromJson()` with schema `version: 1` (discarding corrupt records/items safely without uncaught throws).
+  2. **Serialized Disk Store (`TransferSessionStore`)**:
+     * Persist cleanly on disk using existing `package:shared_preferences/shared_preferences.dart` (`fast_flow.transfer.sessions.v1`, no `pubspec.yaml` changes, capped at max `10` recent sessions), serializing ALL mutations through a single static `_writeQueue` (with `await preferences.reload()` before mutations, matching `TransferHistoryStore` guarantees).
+     * Provide clean API for Steps `#2`/`#3`/`#4`:
+       - `Future<List<TransferSessionRecord>> loadAll()`
+       - `Future<TransferSessionRecord?> loadSession(String sessionId)`
+       - `Future<TransferSessionRecord?> findLatestResumable({TransferDirection? direction})`
+       - `Future<void> saveSession(TransferSessionRecord session)`
+       - `Future<void> updateItem({required String sessionId, required int itemIndex, TransferSessionItemStatus? status, int? transferredBytes, String? sha256, String? destinationPath})`
+       - `Future<void> removeSession(String sessionId)`
+       - `Future<int> pruneExpired({Duration maxAge = const Duration(days: 7)})`
+     * Ensure zero silent catch swallowing on unexpected disk write failures and clamp invalid progress bounds (`transferredBytes` within `0..sizeBytes` when `sizeBytes >= 0`).
+  3. **Scope Guard**: Do NOT modify `NearbySenderSession`, `NearbyReceiverSession`, `NearbyTransferService`, `SendScreen`, `ReceiveScreen`, or `TransferForegroundService.kt` yet (`Steps #2–#4`), and do NOT touch `pubspec.yaml`.
+
+**HARD STOP — CHECKPOINT #7 (After `TransferSessionStore` ONLY)**:
+- Delete finished Step `#1` (`TransferSessionStore`) from `/steps_and_sleeps.txt`, renumber remaining queue (`1.`–`6.`), update `/project_map.txt` and `/code_logs.txt` (sliding max 3), verify via `wc -l` + `grep` + Python relative-import scan, post `[STATUS: INFO]` in `/ai_bridge.txt`, and STOP for Partner audit before starting Step `#2` (file-level resume).
+================================================================================

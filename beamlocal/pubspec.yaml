@@ -1,0 +1,30 @@
+name: fast_flow
+description: Fast Flow file management app and Android platform bridge.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.7.0 <4.0.0'
+  flutter: '>=3.29.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  crypto: ^3.0.6
+  mobile_scanner: ^7.4.1
+  photo_manager: ^3.7.0
+  qr_flutter: ^4.1.0
+  shared_preferences: ^2.5.3
+  permission_handler: 12.0.1
+  device_info_plus: ^13.3.0
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
